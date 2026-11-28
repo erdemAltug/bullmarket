@@ -216,7 +216,7 @@ export default async function BistSymbolPage({ params }: Props) {
   return (
     <AssetSeoShell
       symbol={symbol}
-      name={quote.name}
+      name={bistShortName(symbol) ?? quote.name}
       price={quote.price}
       changePercent={quote.changePercent}
       currency={quote.currency}

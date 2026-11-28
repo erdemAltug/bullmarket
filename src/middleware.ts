@@ -3,7 +3,17 @@ import { NextResponse } from 'next/server';
 
 const YEAR = 60 * 60 * 24 * 365;
 
+/** Intent sub-pages are lowercase routes; /bist/THYAO/TEMETTU still rendered. */
+const SYMBOL_SUBPAGE = /^\/(bist|nasdaq)\/([^/]+)\/(temettu|bilanco|hedef-fiyat)$/i;
+
 export function middleware(request: NextRequest) {
+  const sub = request.nextUrl.pathname.match(SYMBOL_SUBPAGE);
+  if (sub && sub[3] !== sub[3].toLowerCase()) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${sub[1].toLowerCase()}/${sub[2].toUpperCase()}/${sub[3].toLowerCase()}`;
+    return NextResponse.redirect(url, 301);
+  }
+
   const lang = request.nextUrl.searchParams.get('lang')?.toLowerCase();
   if (lang !== 'tr' && lang !== 'en') return NextResponse.next();
 
