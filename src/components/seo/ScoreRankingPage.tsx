@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { and, asc, between, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, isDatabaseConfigured } from '@/db';
 import { marketScores, type MarketScoreRow } from '@/db/schema';
+import { ShareBar } from '@/components/seo/ShareBar';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 import { hubOgImages } from '@/lib/seo/og';
@@ -162,16 +163,26 @@ export async function ScoreRankingPage({
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">{cfg.h1}</h1>
         <p className="text-sm leading-relaxed text-[var(--muted)]">{cfg.intro}</p>
+        {rows.length ? (
+          <ShareBar
+            path={cfg.path}
+            text={`${cfg.h1} (${istanbulDate()}): ${rows
+              .slice(0, 3)
+              .map((r) => r.displaySymbol)
+              .join(', ')} · Bullsye`}
+            source="ranking"
+          />
+        ) : null}
       </header>
 
       {rows.length ? (
         <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full text-sm sm:min-w-[520px]">
             <thead>
               <tr className="border-b border-[var(--border)] text-left text-[11px] uppercase tracking-wide text-[var(--muted)]">
-                <th className="px-4 py-3 font-medium">#</th>
+                <th className="hidden px-4 py-3 font-medium sm:table-cell">#</th>
                 <th className="px-4 py-3 font-medium">Sembol</th>
-                <th className="px-4 py-3 text-right font-medium">Fiyat</th>
+                <th className="hidden px-4 py-3 text-right font-medium sm:table-cell">Fiyat</th>
                 <th className="px-4 py-3 text-right font-medium">Günlük</th>
                 <th className="px-4 py-3 text-right font-medium">Analiz skoru</th>
               </tr>
@@ -181,7 +192,7 @@ export async function ScoreRankingPage({
                 const href = hrefFor(r);
                 return (
                   <tr key={r.symbol} className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--background)]/60">
-                    <td className="px-4 py-2.5 text-[var(--muted)] tabular-nums">{i + 1}</td>
+                    <td className="hidden px-4 py-2.5 text-[var(--muted)] tabular-nums sm:table-cell">{i + 1}</td>
                     <td className="px-4 py-2.5">
                       {href ? (
                         <Link href={href} className="font-semibold hover:text-[var(--accent)]">
@@ -192,7 +203,7 @@ export async function ScoreRankingPage({
                       )}
                       <span className="ml-2 hidden text-xs text-[var(--muted)] sm:inline">{r.name}</span>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">{money(r.price, r.category)}</td>
+                    <td className="hidden px-4 py-2.5 text-right font-mono tabular-nums sm:table-cell">{money(r.price, r.category)}</td>
                     <td
                       className={cn(
                         'px-4 py-2.5 text-right font-mono tabular-nums',

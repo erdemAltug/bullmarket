@@ -28,6 +28,7 @@ const RELATED = [
   { href: `/bist/${YEAR}-one-cikan-hisseler`, label: `${YEAR}'de öne çıkan BİST hisseleri` },
   { href: `/nasdaq/${YEAR}-one-cikan-abd-hisseleri`, label: `${YEAR}'de öne çıkan ABD hisseleri` },
   { href: '/targets', label: 'Analist hedef fiyatları' },
+  { href: '/haftalik-rapor', label: 'Haftalık skor raporu' },
 ];
 
 const related = (self: string) => RELATED.filter((r) => r.href !== self);
