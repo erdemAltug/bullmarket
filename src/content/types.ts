@@ -46,6 +46,8 @@ export interface BlogPost {
   sections: ContentSection[];
   faqs: ContentFaq[];
   toolCta: ToolCta;
+  /** Too short to rank: noindex + left out of the sitemap. */
+  thin?: boolean;
 }
 
 export const EDUCATION_CATEGORIES = [

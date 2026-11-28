@@ -141,7 +141,7 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const blog = BLOG_POSTS.map((p) =>
+  const blog = BLOG_POSTS.filter((p) => !p.thin).map((p) =>
     entry(`/blog/${p.slug}`, {
       changeFrequency: 'weekly',
       priority: 0.85,

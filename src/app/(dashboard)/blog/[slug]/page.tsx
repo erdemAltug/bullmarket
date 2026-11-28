@@ -24,6 +24,7 @@ import { moneyLinksForPost } from '@/lib/seo/money-links';
 import { SITE_URL } from '@/lib/seo/symbols';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 import { hubOgImages } from '@/lib/seo/og';
+import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -63,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [og],
     },
+    ...(post.thin ? { robots: NOINDEX_FOLLOW } : {}),
   };
 }
 
