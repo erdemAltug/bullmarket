@@ -23,6 +23,7 @@ import {
   formatMetaChange,
   formatMetaPrice,
   isIndexedUsSymbol,
+  moveTitleFragment,
   targetTitleFragment,
 } from '@/lib/seo/symbols';
 
@@ -81,14 +82,17 @@ export async function generateMetadata({
     0,
     '$'
   );
+  const moveFragment = hasLiveQuote ? moveTitleFragment(changeNum, 5) : null;
   const title = isTr
-    ? targetFragment
+    ? moveFragment
+      ? `${label} ${moveFragment} · Hisse Yorumu ve Grafik`
+      : targetFragment
       ? `${label} Hisse: Yorum, Canlı Grafik · Hedef ${targetFragment}`
       : `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
     : `${label} Stock: Live Price, Chart & Price Target`;
 
   const description = isTr
-    ? `${short || name} (${symbol}) hisse senedi${hasLiveQuote ? ` bugün $${price} (${change})` : ''}: canlı grafik, analist hedef fiyatı, 0–100 analiz skoru ve son haberler. Türkçe ve ücretsiz. Yatırım tavsiyesi değildir.`
+    ? `${moveFragment ? `${short || symbol} son seansta ${change} hareket etti; sebebi için haberler, analist hedefi ve skor burada. ` : ''}${short || name} (${symbol}) hisse senedi${hasLiveQuote ? ` bugün $${price} (${change})` : ''}: canlı grafik, analist hedef fiyatı, 0–100 analiz skoru ve son haberler. Türkçe ve ücretsiz. Yatırım tavsiyesi değildir.`
     : `Live ${name} (${symbol}) NASDAQ quote, Bullsye score and chart.${hasLiveQuote ? ` Now $${price} (${change}).` : ''}`;
 
   const ogImage = `${SITE_URL}/api/og?symbol=${encodeURIComponent(symbol)}&price=${encodeURIComponent(hasLiveQuote ? `$${price}` : '—')}&change=${encodeURIComponent(change)}&label=NASDAQ`;

@@ -108,6 +108,26 @@ export function targetTitleFragment(
   return `${target} (${sign}%${Math.abs(upside).toFixed(0)})`;
 }
 
+/**
+ * "Neden Düşüyor? (-%6,2)" when the last session moved hard enough that
+ * people search for the reason; null on ordinary days. No "bugün": the
+ * move stays on the page through weekends and holidays.
+ */
+export function moveTitleFragment(
+  changePercent: number,
+  threshold: number
+): string | null {
+  if (!Number.isFinite(changePercent) || Math.abs(changePercent) < threshold) {
+    return null;
+  }
+  const pct = Math.abs(changePercent).toLocaleString('tr-TR', {
+    maximumFractionDigits: 1,
+  });
+  return changePercent < 0
+    ? `Neden Düşüyor? (-%${pct})`
+    : `Neden Yükseliyor? (+%${pct})`;
+}
+
 export function formatMetaChange(changePercent: number): string {
   const sign = changePercent >= 0 ? '+' : '';
   return `${sign}${changePercent.toFixed(2)}%`;

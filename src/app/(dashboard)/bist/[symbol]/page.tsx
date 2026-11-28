@@ -20,6 +20,7 @@ import {
   canonicalSymbol,
   formatMetaChange,
   formatMetaPrice,
+  moveTitleFragment,
   targetTitleFragment,
   isIndexedBistSymbol,
   toYahooSymbol,
@@ -85,14 +86,18 @@ export async function generateMetadata({
   const trName = bistShortName(symbol);
   const trLabel = trName ? `${symbol} ${trName}` : symbol;
   // "<kod> hisse" is the biggest query group; /hedef-fiyat owns "hedef fiyat".
+  // On a big move "<kod> neden düşüyor" outweighs both, so it leads.
+  const moveFragment = hasLiveQuote ? moveTitleFragment(changeNum, 4) : null;
   const title = isTr
-    ? targetFragment
+    ? moveFragment
+      ? `${symbol} ${moveFragment} · ${trName ?? 'Hisse'} Yorum ve Grafik`
+      : targetFragment
       ? `${symbol} Hisse ${year}: ${trName ?? symbol} Yorum, Grafik · Hedef ${targetFragment}`
       : `${trLabel} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
     : `${symbol} Analysis Score, Live Price & Chart ${year} | Bullsye`;
 
   const description = isTr
-    ? `${name} (${symbol}) hissesi${hasLiveQuote ? ` bugün ₺${price} (${change})` : ''}: analist hedef fiyatı, 0–100 analiz skoru, F/K, temettü, canlı grafik ve neden yükseliyor/düşüyor özeti. Yatırım tavsiyesi değildir.`
+    ? `${moveFragment ? `${trLabel} son seansta ${change} hareket etti; sebebi için günün haberleri, skor ve teknik görünüm burada. ` : ''}${trName ?? name} (${symbol}) hissesi${hasLiveQuote ? ` bugün ₺${price} (${change})` : ''}: analist hedef fiyatı, 0–100 analiz skoru, F/K, temettü, canlı grafik ve neden yükseliyor/düşüyor özeti. Yatırım tavsiyesi değildir.`
     : `Live ${name} (${symbol}) BIST quote, Bullsye score (0–100), fundamentals and chart.${hasLiveQuote ? ` Now ₺${price} (${change}).` : ''}`;
 
   const ogImage = `${SITE_URL}/api/og/bist/${encodeURIComponent(symbol)}`;
