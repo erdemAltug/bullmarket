@@ -14,6 +14,8 @@ import { fromLiveFundamentals } from '@/lib/analystData';
 import { resolveSeoLang, withLangAlternates } from '@/lib/seo/hreflang';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
+import { isCoreUsSymbol } from '@/lib/seo/core-index';
+import { shortCompanyName } from '@/lib/seo/company-name';
 import { yahooSymbolExists } from '@/lib/market/long-tail';
 import {
   SITE_URL,
@@ -21,6 +23,8 @@ import {
   formatMetaChange,
   formatMetaPrice,
   isIndexedUsSymbol,
+  moveTitleFragment,
+  targetTitleFragment,
 } from '@/lib/seo/symbols';
 
 export const revalidate = 300;
@@ -29,19 +33,6 @@ type Props = {
   params: Promise<{ symbol: string }>;
   searchParams: Promise<{ lang?: string }>;
 };
-
-/** "NVIDIA Corporation" -> "NVIDIA": what people type before "hisse". */
-function shortCompanyName(name: string, symbol: string): string {
-  const cleaned = name
-    .replace(
-      /,?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Holdings?|Ltd\.?|plc|N\.V\.|S\.A\.|Limited|Group|Class [A-C]|Common Stock|ADR)(?=\s|,|$)/gi,
-      ''
-    )
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-  if (!cleaned || cleaned.toUpperCase() === symbol || cleaned.length > 22) return '';
-  return cleaned;
-}
 
 function canonicalUsSymbol(raw: string): string {
   return raw.trim().toUpperCase();
@@ -63,6 +54,8 @@ export async function generateMetadata({
   let priceNum = 0;
   let changeNum = 0;
   let name = symbol;
+  // Shared with the page render via fetchFundamentals' request cache.
+  const fundamentalsPromise = fetchFundamentals(symbol).catch(() => null);
   try {
     const [q] = await fetchQuotes([symbol]);
     if (q) {
@@ -83,12 +76,23 @@ export async function generateMetadata({
   const short = shortCompanyName(name, symbol);
   const label = short ? `${short} (${symbol})` : symbol;
   // Turkish searches: "<name> hisse", "<sym> hisse grafik", "<sym> hedef fiyat".
+  // Target only (no upside) — the /hedef-fiyat page owns that query.
+  const targetFragment = targetTitleFragment(
+    (await fundamentalsPromise)?.analyst?.targetMean,
+    0,
+    '$'
+  );
+  const moveFragment = hasLiveQuote ? moveTitleFragment(changeNum, 5) : null;
   const title = isTr
-    ? `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
+    ? moveFragment
+      ? `${label} ${moveFragment} · Hisse Yorumu ve Grafik`
+      : targetFragment
+      ? `${label} Hisse: Yorum, Canlı Grafik · Hedef ${targetFragment}`
+      : `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
     : `${label} Stock: Live Price, Chart & Price Target`;
 
   const description = isTr
-    ? `${short || name} (${symbol}) hisse senedi${hasLiveQuote ? ` bugün $${price} (${change})` : ''}: canlı grafik, analist hedef fiyatı, 0–100 analiz skoru ve son haberler. Türkçe ve ücretsiz. Yatırım tavsiyesi değildir.`
+    ? `${moveFragment ? `${short || symbol} son seansta ${change} hareket etti; sebebi için haberler, analist hedefi ve skor burada. ` : ''}${short || name} (${symbol}) hisse senedi${hasLiveQuote ? ` bugün $${price} (${change})` : ''}: canlı grafik, analist hedef fiyatı, 0–100 analiz skoru ve son haberler. Türkçe ve ücretsiz. Yatırım tavsiyesi değildir.`
     : `Live ${name} (${symbol}) NASDAQ quote, Bullsye score and chart.${hasLiveQuote ? ` Now $${price} (${change}).` : ''}`;
 
   const ogImage = `${SITE_URL}/api/og?symbol=${encodeURIComponent(symbol)}&price=${encodeURIComponent(hasLiveQuote ? `$${price}` : '—')}&change=${encodeURIComponent(change)}&label=NASDAQ`;
@@ -110,7 +114,7 @@ export async function generateMetadata({
       : [`${symbol} live price`, `${symbol} NASDAQ`, 'US stocks'],
     alternates: withLangAlternates(path),
     // Long-tail symbols render but stay out of the index until curated.
-    ...(isIndexedUsSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
+    ...(isCoreUsSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
     openGraph: {
       title,
       description,

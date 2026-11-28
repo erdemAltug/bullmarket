@@ -11,6 +11,7 @@ import { SymbolVerdict } from '@/components/seo/SymbolVerdict';
 import { fetchSymbolHeadlines } from '@/lib/api/news';
 import { fetchFundamentals, fetchQuotes } from '@/lib/api/yahoo';
 import { asYieldPercent } from '@/lib/seo/symbol-verdict';
+import { bistShortName } from '@/lib/seo/bist-names';
 import { fromLiveFundamentals } from '@/lib/analystData';
 import { resolveSeoLang, withLangAlternates } from '@/lib/seo/hreflang';
 import {
@@ -19,11 +20,14 @@ import {
   canonicalSymbol,
   formatMetaChange,
   formatMetaPrice,
+  moveTitleFragment,
+  targetTitleFragment,
   isIndexedBistSymbol,
   toYahooSymbol,
 } from '@/lib/seo/symbols';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
+import { isCoreBistSymbol } from '@/lib/seo/core-index';
 import { yahooSymbolExists } from '@/lib/market/long-tail';
 
 export const revalidate = 300;
@@ -53,6 +57,8 @@ export async function generateMetadata({
   let priceNum = 0;
   let changeNum = 0;
   let name = symbol;
+  // Shared with the page render via fetchFundamentals' request cache.
+  const fundamentalsPromise = fetchFundamentals(yahoo).catch(() => null);
   try {
     const [q] = await fetchQuotes([yahoo]);
     if (q) {
@@ -71,12 +77,27 @@ export async function generateMetadata({
   const canonicalUrl = absoluteCanonical(path, { upperSymbol: true });
 
   const year = new Date().getFullYear();
+  // Target only (no upside) — the /hedef-fiyat page owns that query.
+  const targetFragment = targetTitleFragment(
+    (await fundamentalsPromise)?.analyst?.targetMean,
+    0,
+    '₺'
+  );
+  const trName = bistShortName(symbol);
+  const trLabel = trName ? `${symbol} ${trName}` : symbol;
+  // "<kod> hisse" is the biggest query group; /hedef-fiyat owns "hedef fiyat".
+  // On a big move "<kod> neden düşüyor" outweighs both, so it leads.
+  const moveFragment = hasLiveQuote ? moveTitleFragment(changeNum, 4) : null;
   const title = isTr
-    ? `${symbol} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
+    ? moveFragment
+      ? `${symbol} ${moveFragment} · ${trName ?? 'Hisse'} Yorum ve Grafik`
+      : targetFragment
+      ? `${symbol} Hisse ${year}: ${trName ?? symbol} Yorum, Grafik · Hedef ${targetFragment}`
+      : `${trLabel} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
     : `${symbol} Analysis Score, Live Price & Chart ${year} | Bullsye`;
 
   const description = isTr
-    ? `${name} (${symbol}) hissesi${hasLiveQuote ? ` bugün ₺${price} (${change})` : ''}: analist hedef fiyatı, 0–100 analiz skoru, F/K, temettü, canlı grafik ve neden yükseliyor/düşüyor özeti. Yatırım tavsiyesi değildir.`
+    ? `${moveFragment ? `${trLabel} son seansta ${change} hareket etti; sebebi için günün haberleri, skor ve teknik görünüm burada. ` : ''}${trName ?? name} (${symbol}) hissesi${hasLiveQuote ? ` bugün ₺${price} (${change})` : ''}: analist hedef fiyatı, 0–100 analiz skoru, F/K, temettü, canlı grafik ve neden yükseliyor/düşüyor özeti. Yatırım tavsiyesi değildir.`
     : `Live ${name} (${symbol}) BIST quote, Bullsye score (0–100), fundamentals and chart.${hasLiveQuote ? ` Now ₺${price} (${change}).` : ''}`;
 
   const ogImage = `${SITE_URL}/api/og/bist/${encodeURIComponent(symbol)}`;
@@ -103,8 +124,8 @@ export async function generateMetadata({
           'stock scorecard',
         ],
     alternates: withLangAlternates(path),
-    // Long-tail symbols render but stay out of the index until curated.
-    ...(isIndexedBistSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
+    // Only the core set is indexed; long-tail renders as noindex, follow.
+    ...(isCoreBistSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
     openGraph: {
       title,
       description,
@@ -202,7 +223,7 @@ export default async function BistSymbolPage({ params }: Props) {
   return (
     <AssetSeoShell
       symbol={symbol}
-      name={quote.name}
+      name={bistShortName(symbol) ?? quote.name}
       price={quote.price}
       changePercent={quote.changePercent}
       currency={quote.currency}

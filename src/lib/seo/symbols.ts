@@ -87,6 +87,47 @@ export function formatMetaPrice(
   });
 }
 
+/**
+ * "₺456 (+%18)" — analyst target and upside, for titles. A concrete number in the SERP title
+ * is the cheapest CTR lever we have; returns null without an analyst target.
+ */
+export function targetTitleFragment(
+  targetMean: number | null | undefined,
+  price: number,
+  currencySymbol: string
+): string | null {
+  if (targetMean == null || !Number.isFinite(targetMean) || targetMean <= 0) {
+    return null;
+  }
+  const target = `${currencySymbol}${targetMean.toLocaleString('tr-TR', {
+    maximumFractionDigits: targetMean >= 100 ? 0 : 2,
+  })}`;
+  if (price <= 0) return target;
+  const upside = ((targetMean - price) / price) * 100;
+  const sign = upside >= 0 ? '+' : '-';
+  return `${target} (${sign}%${Math.abs(upside).toFixed(0)})`;
+}
+
+/**
+ * "Neden Düşüyor? (-%6,2)" when the last session moved hard enough that
+ * people search for the reason; null on ordinary days. No "bugün": the
+ * move stays on the page through weekends and holidays.
+ */
+export function moveTitleFragment(
+  changePercent: number,
+  threshold: number
+): string | null {
+  if (!Number.isFinite(changePercent) || Math.abs(changePercent) < threshold) {
+    return null;
+  }
+  const pct = Math.abs(changePercent).toLocaleString('tr-TR', {
+    maximumFractionDigits: 1,
+  });
+  return changePercent < 0
+    ? `Neden Düşüyor? (-%${pct})`
+    : `Neden Yükseliyor? (+%${pct})`;
+}
+
 export function formatMetaChange(changePercent: number): string {
   const sign = changePercent >= 0 ? '+' : '';
   return `${sign}${changePercent.toFixed(2)}%`;

@@ -275,10 +275,10 @@ export function AssetSeoShell({
               Hedef fiyatlar
             </Link>
           </li>
-          {kind === 'bist' ? (
+          {kind === 'bist' || kind === 'us' ? (
             <li>
               <Link
-                href={`/bist/${symbol}/hedef-fiyat`}
+                href={`/${kind === 'bist' ? 'bist' : 'nasdaq'}/${symbol}/hedef-fiyat`}
                 className="rounded-lg border border-zinc-700 px-2.5 py-1 text-amber-300 hover:border-amber-500/40"
               >
                 {symbol} hedef fiyat

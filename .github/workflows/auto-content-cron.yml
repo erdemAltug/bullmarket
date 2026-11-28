@@ -1,9 +1,10 @@
 name: Auto Content Cron
 
 on:
-  schedule:
-    # Tuesday & Friday 06:00 UTC
-    - cron: '0 6 * * 2,5'
+  # Paused 2026-11-28: ~400-word auto posts ranked 60-90 and diluted the site.
+  # Rewrite-first; run manually only for posts that get a human edit.
+  # schedule:
+  #   - cron: '0 6 * * 2,5'
   workflow_dispatch:
 
 permissions:

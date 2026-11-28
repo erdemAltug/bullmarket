@@ -13,6 +13,7 @@ const LEGAL_LINKS = [
 const PRODUCT_LINKS = [
   { href: '/terminal', label: 'Terminal' },
   { href: '/firsatlar', label: 'Skor Taraması' },
+  { href: '/haftalik-rapor', label: 'Haftalık Rapor' },
   { href: '/bist', label: 'BİST' },
   { href: '/nasdaq', label: 'NASDAQ' },
   { href: '/faiz', label: 'Faiz & Kredi' },

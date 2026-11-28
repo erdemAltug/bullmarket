@@ -12,6 +12,7 @@ import {
   SEO_TEFAS_CODES,
   SEO_US_TICKERS,
 } from '@/lib/seo/symbols';
+import { isCoreBistSymbol, isCoreUsSymbol } from '@/lib/seo/core-index';
 
 /**
  * lastmod is only sent when we actually know it (blog / lessons).
@@ -70,7 +71,10 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
     { path: '/bist/en-cok-yukselen-hisseler', changeFrequency: 'hourly', priority: 0.95 },
     { path: '/bist/en-cok-dusen-hisseler', changeFrequency: 'hourly', priority: 0.9 },
     { path: '/nasdaq/en-yuksek-skorlu-hisseler', changeFrequency: 'hourly', priority: 0.9 },
+    { path: '/nasdaq/en-cok-yukselen-hisseler', changeFrequency: 'hourly', priority: 0.9 },
+    { path: '/nasdaq/en-cok-dusen-hisseler', changeFrequency: 'hourly', priority: 0.85 },
     { path: '/kripto/en-yuksek-skorlu-coinler', changeFrequency: 'hourly', priority: 0.9 },
+    { path: '/haftalik-rapor', changeFrequency: 'daily', priority: 0.9 },
     { path: '/hakkimizda', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/bist/sektorler', changeFrequency: 'hourly', priority: 0.9 },
     { path: '/bist/2026-one-cikan-hisseler', changeFrequency: 'daily', priority: 0.95 },
@@ -138,7 +142,7 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const blog = BLOG_POSTS.map((p) =>
+  const blog = BLOG_POSTS.filter((p) => !p.thin).map((p) =>
     entry(`/blog/${p.slug}`, {
       changeFrequency: 'weekly',
       priority: 0.85,
@@ -162,7 +166,9 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
  * the symbol page and are noindex when the distinctive data is missing.
  */
 export function buildBistMatrixEntries(): MetadataRoute.Sitemap {
-  const symbols = SEO_BIST_TICKERS.filter((s) => !s.startsWith('XU'));
+  const symbols = SEO_BIST_TICKERS.filter(
+    (s) => !s.startsWith('XU') && isCoreBistSymbol(s)
+  );
   return symbols.map((symbol) =>
     entry(`/bist/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
   );
@@ -178,7 +184,7 @@ export function buildBistSitemapChunks(): MetadataRoute.Sitemap[] {
 }
 
 export function buildNasdaqSitemap(): MetadataRoute.Sitemap {
-  return SEO_US_TICKERS.map((symbol) =>
+  return SEO_US_TICKERS.filter(isCoreUsSymbol).map((symbol) =>
     entry(`/nasdaq/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
   );
 }

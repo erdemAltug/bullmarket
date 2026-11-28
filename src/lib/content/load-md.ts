@@ -82,6 +82,8 @@ export function loadMdLessons(): EducationLesson[] {
   return [...bySlug.values()];
 }
 
+const THIN_POST_WORDS = 300;
+
 export function loadMdBlogPosts(): BlogPost[] {
   const files = readDirMd(
     path.join(ROOT, 'blog'),
@@ -101,6 +103,9 @@ export function loadMdBlogPosts(): BlogPost[] {
       publishedAt: String(data.publishedAt ?? data.date),
       updatedAt: String(data.updatedAt ?? data.publishedAt ?? data.date),
       readingMinutes: Number(data.readingMinutes ?? data.readTime ?? 5),
+      // Auto-generated stubs (~200 words) can't rank and dilute the site;
+      // they stay readable but out of the index until rewritten.
+      thin: content.split(/\s+/).filter(Boolean).length < THIN_POST_WORDS,
       tags: asStringArray(data.tags),
       sections: markdownToSections(content),
       faqs: asFaqs(data.faqs),

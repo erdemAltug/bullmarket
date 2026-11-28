@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, between, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, isDatabaseConfigured } from '@/db';
 import { marketScores, type MarketScoreRow } from '@/db/schema';
+import { ShareBar } from '@/components/seo/ShareBar';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 import { hubOgImages } from '@/lib/seo/og';
@@ -30,6 +31,11 @@ export interface RankingConfig {
   faqs?: { q: string; a: string }[];
   /** OG subtitle override. */
   ogSubtitle?: string;
+  /**
+   * Mover lists: title stem that gets today's date and top 3 movers appended,
+   * e.g. "Bugün En Çok Yükselen Hisseler (28 Kasım): KATMR +%9,9, …".
+   */
+  liveTitle?: string;
 }
 
 function hrefFor(row: MarketScoreRow) {
@@ -68,9 +74,15 @@ export async function loadRows(
       .select()
       .from(marketScores)
       .where(
-        cfg.symbols?.length
-          ? and(eq(marketScores.category, cfg.category), inArray(marketScores.displaySymbol, cfg.symbols))
-          : eq(marketScores.category, cfg.category)
+        and(
+          eq(marketScores.category, cfg.category),
+          cfg.symbols?.length ? inArray(marketScores.displaySymbol, cfg.symbols) : undefined,
+          // BIST has a ±10% daily limit (±20% for some boards); bigger moves
+          // are unadjusted splits/rights issues and would top the mover lists.
+          cfg.category === 'BIST' && cfg.sort !== 'score'
+            ? between(marketScores.changePercent, -20, 20)
+            : undefined
+        )
       )
       .orderBy(...order)
       .limit(cfg.limit ?? 50);
@@ -90,6 +102,37 @@ export function rankingMetadata(cfg: RankingConfig): Metadata {
       description: cfg.description,
       images: hubOgImages(cfg.h1, cfg.ogSubtitle ?? 'Her 15 dakikada güncellenen canlı liste'),
     },
+  };
+}
+
+function pct(v: number) {
+  const sign = v >= 0 ? '+' : '-';
+  return `${sign}%${Math.abs(v).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+}
+
+/**
+ * Daily mover lists change every session; a dated title with the actual top
+ * movers is fresher in the SERP than a static "canlı liste" one.
+ */
+export async function rankingLiveMetadata(cfg: RankingConfig): Promise<Metadata> {
+  const base = rankingMetadata(cfg);
+  if (!cfg.liveTitle) return base;
+  const top = await loadRows({ ...cfg, limit: 3 });
+  if (!top.length) return base;
+
+  const day = new Date().toLocaleDateString('tr-TR', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Europe/Istanbul',
+  });
+  const movers = top.map((r) => `${r.displaySymbol} ${pct(r.changePercent)}`).join(', ');
+  const title = `${cfg.liveTitle} (${day}): ${movers}`;
+  const description = `${day}: ${movers}. ${cfg.description}`;
+  return {
+    ...base,
+    title: { absolute: title },
+    description,
+    openGraph: { ...base.openGraph, title, description },
   };
 }
 
@@ -120,16 +163,26 @@ export async function ScoreRankingPage({
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">{cfg.h1}</h1>
         <p className="text-sm leading-relaxed text-[var(--muted)]">{cfg.intro}</p>
+        {rows.length ? (
+          <ShareBar
+            path={cfg.path}
+            text={`${cfg.h1} (${istanbulDate()}): ${rows
+              .slice(0, 3)
+              .map((r) => r.displaySymbol)
+              .join(', ')} · Bullsye`}
+            source="ranking"
+          />
+        ) : null}
       </header>
 
       {rows.length ? (
         <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full text-sm sm:min-w-[520px]">
             <thead>
               <tr className="border-b border-[var(--border)] text-left text-[11px] uppercase tracking-wide text-[var(--muted)]">
-                <th className="px-4 py-3 font-medium">#</th>
+                <th className="hidden px-4 py-3 font-medium sm:table-cell">#</th>
                 <th className="px-4 py-3 font-medium">Sembol</th>
-                <th className="px-4 py-3 text-right font-medium">Fiyat</th>
+                <th className="hidden px-4 py-3 text-right font-medium sm:table-cell">Fiyat</th>
                 <th className="px-4 py-3 text-right font-medium">Günlük</th>
                 <th className="px-4 py-3 text-right font-medium">Analiz skoru</th>
               </tr>
@@ -139,7 +192,7 @@ export async function ScoreRankingPage({
                 const href = hrefFor(r);
                 return (
                   <tr key={r.symbol} className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--background)]/60">
-                    <td className="px-4 py-2.5 text-[var(--muted)] tabular-nums">{i + 1}</td>
+                    <td className="hidden px-4 py-2.5 text-[var(--muted)] tabular-nums sm:table-cell">{i + 1}</td>
                     <td className="px-4 py-2.5">
                       {href ? (
                         <Link href={href} className="font-semibold hover:text-[var(--accent)]">
@@ -150,7 +203,7 @@ export async function ScoreRankingPage({
                       )}
                       <span className="ml-2 hidden text-xs text-[var(--muted)] sm:inline">{r.name}</span>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">{money(r.price, r.category)}</td>
+                    <td className="hidden px-4 py-2.5 text-right font-mono tabular-nums sm:table-cell">{money(r.price, r.category)}</td>
                     <td
                       className={cn(
                         'px-4 py-2.5 text-right font-mono tabular-nums',
