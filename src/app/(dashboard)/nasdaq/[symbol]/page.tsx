@@ -21,6 +21,7 @@ import {
   formatMetaChange,
   formatMetaPrice,
   isIndexedUsSymbol,
+  targetTitleFragment,
 } from '@/lib/seo/symbols';
 
 export const revalidate = 300;
@@ -63,6 +64,8 @@ export async function generateMetadata({
   let priceNum = 0;
   let changeNum = 0;
   let name = symbol;
+  // Shared with the page render via fetchFundamentals' request cache.
+  const fundamentalsPromise = fetchFundamentals(symbol).catch(() => null);
   try {
     const [q] = await fetchQuotes([symbol]);
     if (q) {
@@ -83,8 +86,15 @@ export async function generateMetadata({
   const short = shortCompanyName(name, symbol);
   const label = short ? `${short} (${symbol})` : symbol;
   // Turkish searches: "<name> hisse", "<sym> hisse grafik", "<sym> hedef fiyat".
+  const targetFragment = targetTitleFragment(
+    (await fundamentalsPromise)?.analyst?.targetMean,
+    priceNum,
+    '$'
+  );
   const title = isTr
-    ? `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
+    ? targetFragment
+      ? `${label} Hisse Hedef Fiyat: ${targetFragment} · Yorum ve Grafik`
+      : `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
     : `${label} Stock: Live Price, Chart & Price Target`;
 
   const description = isTr

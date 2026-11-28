@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import YahooFinance from 'yahoo-finance2';
 import {
   lastSession,
@@ -112,7 +113,13 @@ export async function fetchHistory(
   return lastSession(points, timeframe);
 }
 
-export async function fetchFundamentals(
+/**
+ * Request-scoped memo: generateMetadata and the page both read fundamentals
+ * for the same symbol, so the Yahoo round trip happens once per render.
+ */
+export const fetchFundamentals = cache(fetchFundamentalsUncached);
+
+async function fetchFundamentalsUncached(
   symbol: string
 ): Promise<StockFundamentals> {
   const [quote, summary, yearHist] = await Promise.all([

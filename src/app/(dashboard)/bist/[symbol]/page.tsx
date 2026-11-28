@@ -11,6 +11,7 @@ import { SymbolVerdict } from '@/components/seo/SymbolVerdict';
 import { fetchSymbolHeadlines } from '@/lib/api/news';
 import { fetchFundamentals, fetchQuotes } from '@/lib/api/yahoo';
 import { asYieldPercent } from '@/lib/seo/symbol-verdict';
+import { bistShortName } from '@/lib/seo/bist-names';
 import { fromLiveFundamentals } from '@/lib/analystData';
 import { resolveSeoLang, withLangAlternates } from '@/lib/seo/hreflang';
 import {
@@ -19,6 +20,7 @@ import {
   canonicalSymbol,
   formatMetaChange,
   formatMetaPrice,
+  targetTitleFragment,
   isIndexedBistSymbol,
   toYahooSymbol,
 } from '@/lib/seo/symbols';
@@ -53,6 +55,8 @@ export async function generateMetadata({
   let priceNum = 0;
   let changeNum = 0;
   let name = symbol;
+  // Shared with the page render via fetchFundamentals' request cache.
+  const fundamentalsPromise = fetchFundamentals(yahoo).catch(() => null);
   try {
     const [q] = await fetchQuotes([yahoo]);
     if (q) {
@@ -71,8 +75,18 @@ export async function generateMetadata({
   const canonicalUrl = absoluteCanonical(path, { upperSymbol: true });
 
   const year = new Date().getFullYear();
+  const targetFragment = targetTitleFragment(
+    (await fundamentalsPromise)?.analyst?.targetMean,
+    priceNum,
+    '₺'
+  );
+  const trName = bistShortName(symbol);
+  const trLabel = trName ? `${symbol} ${trName}` : symbol;
+  // Matches how people search: "<şirket> hisse 2026 hedef fiyat".
   const title = isTr
-    ? `${symbol} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
+    ? targetFragment
+      ? `${trLabel} Hedef Fiyat ${year}: ${targetFragment} · Hisse Yorumu`
+      : `${trLabel} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
     : `${symbol} Analysis Score, Live Price & Chart ${year} | Bullsye`;
 
   const description = isTr

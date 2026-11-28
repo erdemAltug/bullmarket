@@ -87,6 +87,27 @@ export function formatMetaPrice(
   });
 }
 
+/**
+ * "₺456 (+%18)" — analyst target and upside, for titles. A concrete number in the SERP title
+ * is the cheapest CTR lever we have; returns null without an analyst target.
+ */
+export function targetTitleFragment(
+  targetMean: number | null | undefined,
+  price: number,
+  currencySymbol: string
+): string | null {
+  if (targetMean == null || !Number.isFinite(targetMean) || targetMean <= 0) {
+    return null;
+  }
+  const target = `${currencySymbol}${targetMean.toLocaleString('tr-TR', {
+    maximumFractionDigits: targetMean >= 100 ? 0 : 2,
+  })}`;
+  if (price <= 0) return target;
+  const upside = ((targetMean - price) / price) * 100;
+  const sign = upside >= 0 ? '+' : '-';
+  return `${target} (${sign}%${Math.abs(upside).toFixed(0)})`;
+}
+
 export function formatMetaChange(changePercent: number): string {
   const sign = changePercent >= 0 ? '+' : '';
   return `${sign}${changePercent.toFixed(2)}%`;
