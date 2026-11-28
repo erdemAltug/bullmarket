@@ -76,17 +76,18 @@ export async function generateMetadata({
   const canonicalUrl = absoluteCanonical(path, { upperSymbol: true });
 
   const year = new Date().getFullYear();
+  // Target only (no upside) — the /hedef-fiyat page owns that query.
   const targetFragment = targetTitleFragment(
     (await fundamentalsPromise)?.analyst?.targetMean,
-    priceNum,
+    0,
     '₺'
   );
   const trName = bistShortName(symbol);
   const trLabel = trName ? `${symbol} ${trName}` : symbol;
-  // Matches how people search: "<şirket> hisse 2026 hedef fiyat".
+  // "<kod> hisse" is the biggest query group; /hedef-fiyat owns "hedef fiyat".
   const title = isTr
     ? targetFragment
-      ? `${trLabel} Hedef Fiyat ${year}: ${targetFragment} · Hisse Yorumu`
+      ? `${symbol} Hisse ${year}: ${trName ?? symbol} Yorum, Grafik · Hedef ${targetFragment}`
       : `${trLabel} Hisse ${year}: Hedef Fiyat, Yorum ve Canlı Grafik`
     : `${symbol} Analysis Score, Live Price & Chart ${year} | Bullsye`;
 

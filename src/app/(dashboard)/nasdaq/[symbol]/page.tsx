@@ -15,6 +15,7 @@ import { resolveSeoLang, withLangAlternates } from '@/lib/seo/hreflang';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
 import { isCoreUsSymbol } from '@/lib/seo/core-index';
+import { shortCompanyName } from '@/lib/seo/company-name';
 import { yahooSymbolExists } from '@/lib/market/long-tail';
 import {
   SITE_URL,
@@ -31,19 +32,6 @@ type Props = {
   params: Promise<{ symbol: string }>;
   searchParams: Promise<{ lang?: string }>;
 };
-
-/** "NVIDIA Corporation" -> "NVIDIA": what people type before "hisse". */
-function shortCompanyName(name: string, symbol: string): string {
-  const cleaned = name
-    .replace(
-      /,?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Holdings?|Ltd\.?|plc|N\.V\.|S\.A\.|Limited|Group|Class [A-C]|Common Stock|ADR)(?=\s|,|$)/gi,
-      ''
-    )
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-  if (!cleaned || cleaned.toUpperCase() === symbol || cleaned.length > 22) return '';
-  return cleaned;
-}
 
 function canonicalUsSymbol(raw: string): string {
   return raw.trim().toUpperCase();
@@ -87,14 +75,15 @@ export async function generateMetadata({
   const short = shortCompanyName(name, symbol);
   const label = short ? `${short} (${symbol})` : symbol;
   // Turkish searches: "<name> hisse", "<sym> hisse grafik", "<sym> hedef fiyat".
+  // Target only (no upside) — the /hedef-fiyat page owns that query.
   const targetFragment = targetTitleFragment(
     (await fundamentalsPromise)?.analyst?.targetMean,
-    priceNum,
+    0,
     '$'
   );
   const title = isTr
     ? targetFragment
-      ? `${label} Hisse Hedef Fiyat: ${targetFragment} · Yorum ve Grafik`
+      ? `${label} Hisse: Yorum, Canlı Grafik · Hedef ${targetFragment}`
       : `${label} Hisse: Canlı Fiyat, Grafik ve Hedef Fiyat`
     : `${label} Stock: Live Price, Chart & Price Target`;
 

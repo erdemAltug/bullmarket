@@ -20,8 +20,10 @@ import {
   canonicalSymbol,
   formatMetaPrice,
   isIndexedBistSymbol,
+  targetTitleFragment,
   toYahooSymbol,
 } from '@/lib/seo/symbols';
+import { bistShortName } from '@/lib/seo/bist-names';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -71,7 +73,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meanStr =
     mean != null ? formatMetaPrice(mean, 'TRY') : null;
 
-  const title = `${symbol} Hedef Fiyat ${year}, Analist Konsensüsü | Bullsye`;
+  const trName = bistShortName(symbol);
+  const label = trName ? `${symbol} ${trName}` : symbol;
+  const fragment = targetTitleFragment(mean, priceNum, '₺');
+  const title = fragment
+    ? `${label} Hedef Fiyat ${year}: ${fragment} | Analist Konsensüsü`
+    : `${label} Hedef Fiyat ${year}, Analist Konsensüsü | Bullsye`;
   const description = `${name} (${symbol}) aracı kurum 12 aylık konsensüs hedef fiyatı${meanStr ? ` (ort. ₺${meanStr})` : ''}${upside != null ? `, prim potansiyeli %${upside.toFixed(1)}` : ''}.${price ? ` Canlı: ₺${price}.` : ''} Yatırım tavsiyesi değildir.`;
 
   return {
@@ -192,7 +199,7 @@ export default async function BistTargetPricePage({ params }: Props) {
         changePercent={changePercent}
         active="hedef-fiyat"
         path={path}
-        title={`${symbol} Hedef Fiyat ${year}`}
+        title={`${bistShortName(symbol) ?? symbol} (${symbol}) Hedef Fiyat ${year}`}
         scoreHint={
           upside != null ? `prim %${upside.toFixed(1)}` : undefined
         }
