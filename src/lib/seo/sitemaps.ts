@@ -12,6 +12,7 @@ import {
   SEO_TEFAS_CODES,
   SEO_US_TICKERS,
 } from '@/lib/seo/symbols';
+import { isCoreBistSymbol, isCoreUsSymbol } from '@/lib/seo/core-index';
 
 /**
  * lastmod is only sent when we actually know it (blog / lessons).
@@ -162,7 +163,9 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
  * the symbol page and are noindex when the distinctive data is missing.
  */
 export function buildBistMatrixEntries(): MetadataRoute.Sitemap {
-  const symbols = SEO_BIST_TICKERS.filter((s) => !s.startsWith('XU'));
+  const symbols = SEO_BIST_TICKERS.filter(
+    (s) => !s.startsWith('XU') && isCoreBistSymbol(s)
+  );
   return symbols.map((symbol) =>
     entry(`/bist/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
   );
@@ -178,7 +181,7 @@ export function buildBistSitemapChunks(): MetadataRoute.Sitemap[] {
 }
 
 export function buildNasdaqSitemap(): MetadataRoute.Sitemap {
-  return SEO_US_TICKERS.map((symbol) =>
+  return SEO_US_TICKERS.filter(isCoreUsSymbol).map((symbol) =>
     entry(`/nasdaq/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
   );
 }

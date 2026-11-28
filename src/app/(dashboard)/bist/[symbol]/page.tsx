@@ -26,6 +26,7 @@ import {
 } from '@/lib/seo/symbols';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
+import { isCoreBistSymbol } from '@/lib/seo/core-index';
 import { yahooSymbolExists } from '@/lib/market/long-tail';
 
 export const revalidate = 300;
@@ -117,8 +118,8 @@ export async function generateMetadata({
           'stock scorecard',
         ],
     alternates: withLangAlternates(path),
-    // Long-tail symbols render but stay out of the index until curated.
-    ...(isIndexedBistSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
+    // Only the core set is indexed; long-tail renders as noindex, follow.
+    ...(isCoreBistSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
     openGraph: {
       title,
       description,

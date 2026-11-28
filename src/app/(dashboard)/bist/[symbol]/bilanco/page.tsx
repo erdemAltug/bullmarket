@@ -12,6 +12,7 @@ import { RelatedSymbolRail } from '@/components/seo/RelatedSymbolRail';
 import { fetchFundamentals, fetchQuotes } from '@/lib/api/yahoo';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
+import { isCoreBistSymbol } from '@/lib/seo/core-index';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 import { ISR_STATIC_TOP_N } from '@/lib/seo/matrix';
 import {
@@ -89,7 +90,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: og, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [og] },
-    ...(checked && !hasRatios ? { robots: NOINDEX_FOLLOW } : {}),
+    ...(!isCoreBistSymbol(symbol) || (checked && !hasRatios)
+      ? { robots: NOINDEX_FOLLOW }
+      : {}),
   };
 }
 

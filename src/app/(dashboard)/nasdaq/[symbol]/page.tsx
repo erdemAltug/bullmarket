@@ -14,6 +14,7 @@ import { fromLiveFundamentals } from '@/lib/analystData';
 import { resolveSeoLang, withLangAlternates } from '@/lib/seo/hreflang';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { NOINDEX_FOLLOW } from '@/lib/seo/index-policy';
+import { isCoreUsSymbol } from '@/lib/seo/core-index';
 import { yahooSymbolExists } from '@/lib/market/long-tail';
 import {
   SITE_URL,
@@ -120,7 +121,7 @@ export async function generateMetadata({
       : [`${symbol} live price`, `${symbol} NASDAQ`, 'US stocks'],
     alternates: withLangAlternates(path),
     // Long-tail symbols render but stay out of the index until curated.
-    ...(isIndexedUsSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
+    ...(isCoreUsSymbol(symbol) ? {} : { robots: NOINDEX_FOLLOW }),
     openGraph: {
       title,
       description,
