@@ -2,15 +2,21 @@ import { SITE_URL } from '@/lib/seo/symbols';
 
 const SYMBOL_ROUTE_ROOTS = /^(bist|kripto|nasdaq|crypto|us|fon|fx)$/i;
 
-/** Real (lowercase) pages that live next to the [symbol] routes. */
-const STATIC_HUB_SLUGS = new Set([
-  'heatmap',
-  'f-k-en-dusuk-hisseler',
-  'yuksek-temettu-verenler-2026',
-  'halka-arz-takvimi',
-  'yapay-zeka-hisseleri',
-  'balina-hareketleri-ve-trendler',
-]);
+/** Single-word real pages that live next to the [symbol] routes. */
+const STATIC_HUB_WORDS = new Set(['heatmap', 'sektor', 'sektorler']);
+
+/**
+ * Is this second segment a ticker (uppercase it) or a real page slug?
+ * Slugs are lowercase-hyphenated ("en-cok-yukselen-hisseler",
+ * "2026-one-cikan-abd-hisseleri"); tickers never are. An allowlist here went
+ * stale and sent every new hub page's canonical to a 404.
+ */
+function isTickerSegment(root: string, seg: string): boolean {
+  if (STATIC_HUB_WORDS.has(seg.toLowerCase())) return false;
+  // FX pairs are hyphenated tickers: /fx/usd-try -> /fx/USD-TRY.
+  if (root.toLowerCase() === 'fx') return true;
+  return !(seg.includes('-') && /[a-z]/.test(seg));
+}
 
 /**
  * Absolute canonical: https, no www, no trailing slash (except root),
@@ -52,7 +58,7 @@ export function absoluteCanonical(
           i === 2 &&
           arr[1] &&
           SYMBOL_ROUTE_ROOTS.test(arr[1]) &&
-          !STATIC_HUB_SLUGS.has(seg.toLowerCase())
+          isTickerSegment(arr[1], seg)
         ) {
           return seg.toUpperCase();
         }

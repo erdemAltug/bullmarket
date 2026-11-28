@@ -21,6 +21,8 @@ const RELATED = [
   { href: '/bist/en-cok-yukselen-hisseler', label: 'Bugün en çok yükselen hisseler' },
   { href: '/bist/en-cok-dusen-hisseler', label: 'Bugün en çok düşen hisseler' },
   { href: '/nasdaq/en-yuksek-skorlu-hisseler', label: 'En yüksek skorlu ABD hisseleri' },
+  { href: '/nasdaq/en-cok-yukselen-hisseler', label: 'NASDAQ en çok yükselenler' },
+  { href: '/nasdaq/en-cok-dusen-hisseler', label: 'NASDAQ en çok düşenler' },
   { href: '/kripto/en-yuksek-skorlu-coinler', label: 'En yüksek skorlu coinler' },
   { href: '/bist/sektorler', label: 'Sektörlere göre BİST' },
   { href: `/bist/${YEAR}-one-cikan-hisseler`, label: `${YEAR}'de öne çıkan BİST hisseleri` },
@@ -67,6 +69,7 @@ export const RANKINGS = {
     sort: 'gainers',
     h1: 'Bugün en çok yükselen BİST hisseleri',
     title: 'Bugün En Çok Yükselen Hisseler: BİST Canlı Liste',
+    liveTitle: 'Bugün En Çok Yükselen Hisseler',
     description:
       'Borsa İstanbul’da bugün en çok yükselen 50 hisse: yüzde değişim, fiyat ve analiz skoru. Tavan yapan ve öne çıkan hisseler her 15 dakikada güncellenir.',
     intro:
@@ -90,10 +93,11 @@ export const RANKINGS = {
     path: '/bist/en-cok-dusen-hisseler',
     category: 'BIST',
     sort: 'losers',
-    h1: 'Bugün en çok düşen BİST hisseleri',
+    h1: 'Bugün en çok düşen (azalan) BİST hisseleri',
     title: 'Bugün En Çok Düşen Hisseler: BİST Canlı Liste',
+    liveTitle: 'Bugün En Çok Düşen Hisseler',
     description:
-      'Borsa İstanbul’da bugün en çok düşen 50 hisse: yüzde değişim, fiyat ve analiz skoru. Düşüşün sebebini anlamak için hisse sayfalarına geçin.',
+      'Borsa İstanbul’da bugün en çok düşen ve en çok azalan 50 hisse: yüzde değişim, fiyat ve analiz skoru. Düşüşün sebebini anlamak için hisse sayfalarına geçin.',
     intro:
       'Borsa İstanbul’da bugün yüzde olarak en çok değer kaybeden 50 hisse. Düşüşün sebebini anlamak için hissenin sayfasındaki haber başlıklarına ve skor geçmişine bak.',
     notes: [
@@ -126,6 +130,57 @@ export const RANKINGS = {
     faqs: [
       { q: 'Türkiye’den ABD hissesi nasıl alınır?', a: 'Aracı kurumların yurt dışı işlem hesapları, TEFAS’taki yabancı hisse fonları veya ETF’ler ile. Adım adım anlatım eğitim bölümümüzde.' },
       FAQ_SCORE,
+      FAQ_ADVICE,
+      FAQ_FRESH,
+    ],
+  },
+  usGainers: {
+    path: '/nasdaq/en-cok-yukselen-hisseler',
+    category: 'US',
+    sort: 'gainers',
+    h1: 'Bugün en çok yükselen ABD hisseleri (NASDAQ ve NYSE)',
+    title: 'NASDAQ En Çok Yükselenler Bugün: ABD Hisseleri Canlı Liste',
+    liveTitle: 'NASDAQ En Çok Yükselenler',
+    description:
+      'NASDAQ ve NYSE’de bugün en çok yükselen 50 ABD hissesi: Türkçe, yüzde değişim, fiyat ve analiz skoru. Her 15 dakikada güncellenir.',
+    intro:
+      'ABD borsalarında bugün yüzde olarak en çok değer kazanan 50 hisse. Yanındaki analiz skoru, yükselişin hacim ve değerleme ile desteklenip desteklenmediğini gösterir. Fiyatlar dolar cinsindendir.',
+    notes: [
+      {
+        heading: 'ABD hisseleri neden sert yükselir?',
+        body: 'Beklentiyi aşan çeyrek bilançosu, analist not artırımı, satın alma haberi ya da sektör rallisi ABD hisselerini tek günde çift haneli yükseltebilir. ABD’de günlük fiyat limiti olmadığı için hareketler BİST’e göre çok daha sert olabilir.',
+      },
+      SCORE_NOTE,
+    ],
+    related: related('/nasdaq/en-cok-yukselen-hisseler'),
+    faqs: [
+      { q: 'ABD borsasında tavan var mı?', a: 'Hayır. NASDAQ ve NYSE’de BİST’teki gibi yüzde 10’luk günlük limit yoktur; aşırı oynaklıkta işlemler kısa süreli durdurulur. Bu yüzden tek günde yüzde 20–50 hareketler görülebilir.' },
+      { q: 'ABD borsası Türkiye saatiyle kaçta açılır?', a: 'Normal seans Türkiye saatiyle 17.30–00.00 arasındadır (ABD yaz saati uygulamasında 16.30–23.00).' },
+      FAQ_ADVICE,
+      FAQ_FRESH,
+    ],
+  },
+  usLosers: {
+    path: '/nasdaq/en-cok-dusen-hisseler',
+    category: 'US',
+    sort: 'losers',
+    h1: 'Bugün en çok düşen ABD hisseleri (NASDAQ ve NYSE)',
+    title: 'NASDAQ En Çok Düşenler Bugün: ABD Hisseleri Canlı Liste',
+    liveTitle: 'NASDAQ En Çok Düşenler',
+    description:
+      'NASDAQ ve NYSE’de bugün en çok düşen 50 ABD hissesi: Türkçe, yüzde değişim, fiyat ve analiz skoru. Her 15 dakikada güncellenir.',
+    intro:
+      'ABD borsalarında bugün yüzde olarak en çok değer kaybeden 50 hisse. Düşüşün sebebini anlamak için hissenin sayfasındaki haber başlıklarına ve analist hedef fiyatına bak.',
+    notes: [
+      {
+        heading: 'ABD hisseleri neden sert düşer?',
+        body: 'Zayıf bilanço ya da düşürülen yıllık beklenti (guidance), analist not indirimi, dava ya da düzenleyici haber ABD hisselerini tek günde sert düşürebilir. Günlük limit olmadığı için kayıplar BİST’e göre daha büyük olabilir.',
+      },
+      SCORE_NOTE,
+    ],
+    related: related('/nasdaq/en-cok-dusen-hisseler'),
+    faqs: [
+      { q: 'Sert düşen ABD hissesi alınır mı?', a: 'Önce düşüşün sebebine bak: geçici bir piyasa satışı ile şirketin beklentisini düşürmesi aynı şey değildir. Hisse sayfasındaki haberleri ve analist hedeflerini birlikte değerlendir.' },
       FAQ_ADVICE,
       FAQ_FRESH,
     ],

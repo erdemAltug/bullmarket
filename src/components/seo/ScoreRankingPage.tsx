@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, between, desc, eq, inArray } from 'drizzle-orm';
 import { getDb, isDatabaseConfigured } from '@/db';
 import { marketScores, type MarketScoreRow } from '@/db/schema';
 import { absoluteCanonical } from '@/lib/seo/canonical';
@@ -30,6 +30,11 @@ export interface RankingConfig {
   faqs?: { q: string; a: string }[];
   /** OG subtitle override. */
   ogSubtitle?: string;
+  /**
+   * Mover lists: title stem that gets today's date and top 3 movers appended,
+   * e.g. "Bugün En Çok Yükselen Hisseler (28 Kasım): KATMR +%9,9, …".
+   */
+  liveTitle?: string;
 }
 
 function hrefFor(row: MarketScoreRow) {
@@ -68,9 +73,15 @@ export async function loadRows(
       .select()
       .from(marketScores)
       .where(
-        cfg.symbols?.length
-          ? and(eq(marketScores.category, cfg.category), inArray(marketScores.displaySymbol, cfg.symbols))
-          : eq(marketScores.category, cfg.category)
+        and(
+          eq(marketScores.category, cfg.category),
+          cfg.symbols?.length ? inArray(marketScores.displaySymbol, cfg.symbols) : undefined,
+          // BIST has a ±10% daily limit (±20% for some boards); bigger moves
+          // are unadjusted splits/rights issues and would top the mover lists.
+          cfg.category === 'BIST' && cfg.sort !== 'score'
+            ? between(marketScores.changePercent, -20, 20)
+            : undefined
+        )
       )
       .orderBy(...order)
       .limit(cfg.limit ?? 50);
@@ -90,6 +101,37 @@ export function rankingMetadata(cfg: RankingConfig): Metadata {
       description: cfg.description,
       images: hubOgImages(cfg.h1, cfg.ogSubtitle ?? 'Her 15 dakikada güncellenen canlı liste'),
     },
+  };
+}
+
+function pct(v: number) {
+  const sign = v >= 0 ? '+' : '-';
+  return `${sign}%${Math.abs(v).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+}
+
+/**
+ * Daily mover lists change every session; a dated title with the actual top
+ * movers is fresher in the SERP than a static "canlı liste" one.
+ */
+export async function rankingLiveMetadata(cfg: RankingConfig): Promise<Metadata> {
+  const base = rankingMetadata(cfg);
+  if (!cfg.liveTitle) return base;
+  const top = await loadRows({ ...cfg, limit: 3 });
+  if (!top.length) return base;
+
+  const day = new Date().toLocaleDateString('tr-TR', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Europe/Istanbul',
+  });
+  const movers = top.map((r) => `${r.displaySymbol} ${pct(r.changePercent)}`).join(', ');
+  const title = `${cfg.liveTitle} (${day}): ${movers}`;
+  const description = `${day}: ${movers}. ${cfg.description}`;
+  return {
+    ...base,
+    title: { absolute: title },
+    description,
+    openGraph: { ...base.openGraph, title, description },
   };
 }
 
