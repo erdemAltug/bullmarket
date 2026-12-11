@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import type { ContentSection, ToolCta } from '@/content/types';
-import { useAuthGate } from '@/components/auth/AuthGateProvider';
+import type { ContentBlock, ContentSection, ToolCta } from '@/content/types';
+import { SeoSignupCard } from '@/components/seo/SeoSignupCard';
 import { cn } from '@/lib/utils';
 
 export function ReadingProgressBar() {
@@ -122,38 +122,6 @@ export function ToolCtaBox({ cta }: { cta: ToolCta }) {
   );
 }
 
-export function RegisterCtaBanner() {
-  const { openAuth } = useAuthGate();
-
-  return (
-    <aside className="my-8 rounded-2xl border border-zinc-700 bg-zinc-900/80 p-5 text-center">
-      <p className="text-sm font-semibold text-zinc-100">
-        Bu stratejiyi canlı grafiklerde uygulamak için Bullsye&apos;a ücretsiz
-        kayıt olun.
-      </p>
-      <button
-        type="button"
-        onClick={() =>
-          openAuth({
-            tab: 'register',
-            feature: 'Eğitim → Terminal',
-          })
-        }
-        className="mt-3 inline-flex rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25"
-      >
-        Ücretsiz kayıt ol &amp; başla
-      </button>
-      <p className="mt-2 text-[11px] text-zinc-500">
-        veya{' '}
-        <Link href="/firsatlar" className="text-emerald-400 hover:underline">
-          Skor taraması
-        </Link>
-        &apos;na git
-      </p>
-    </aside>
-  );
-}
-
 export function ArticleMeta({
   minutes,
   date,
@@ -207,6 +175,39 @@ export function AuthorBio() {
   );
 }
 
+function SectionBlocks({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <>
+      {blocks.map((b, i) => {
+        const key = `${b.type}-${i}`;
+        if (b.type === 'h3')
+          return (
+            <h3 key={key} className="mt-5 text-base font-semibold text-zinc-100">
+              {renderInlineMarkdown(b.text)}
+            </h3>
+          );
+        if (b.type === 'p')
+          return (
+            <p key={key} className="mt-3 text-sm leading-relaxed text-zinc-400">
+              {renderInlineMarkdown(b.text)}
+            </p>
+          );
+        const List = b.type === 'ol' ? 'ol' : 'ul';
+        return (
+          <List
+            key={key}
+            className={`mt-3 space-y-1.5 pl-5 text-sm text-zinc-400 ${b.type === 'ol' ? 'list-decimal' : 'list-disc'}`}
+          >
+            {b.items.map((item) => (
+              <li key={item}>{renderInlineMarkdown(item)}</li>
+            ))}
+          </List>
+        );
+      })}
+    </>
+  );
+}
+
 export function ArticleBody({
   sections,
   insertCtaAfter = 1,
@@ -224,25 +225,37 @@ export function ArticleBody({
             <h2 className="text-xl font-semibold tracking-tight text-zinc-50">
               {section.heading}
             </h2>
-            {section.paragraphs.map((p) => (
-              <p
-                key={p.slice(0, 24)}
-                className="mt-3 text-sm leading-relaxed text-zinc-400"
-              >
-                {renderInlineMarkdown(p)}
-              </p>
-            ))}
-            {section.bullets?.length ? (
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-400">
-                {section.bullets.map((b) => (
-                  <li key={b}>{renderInlineMarkdown(b)}</li>
+            {section.blocks?.length ? (
+              <SectionBlocks blocks={section.blocks} />
+            ) : (
+              <>
+                {section.paragraphs.map((p) => (
+                  <p key={p.slice(0, 24)} className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    {renderInlineMarkdown(p)}
+                  </p>
                 ))}
-              </ul>
-            ) : null}
+                {section.bullets?.length ? (
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-400">
+                    {section.bullets.map((b) => (
+                      <li key={b}>{renderInlineMarkdown(b)}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
           </section>
           {idx === insertCtaAfter ? <ToolCtaBox cta={cta} /> : null}
           {idx === Math.min(sections.length - 1, insertCtaAfter + 1) ? (
-            <RegisterCtaBanner />
+            <SeoSignupCard
+              where="article"
+              className="my-8"
+              title="Öğrendiğini canlı piyasada dene: ücretsiz izleme listesi ve alarm"
+              bullets={[
+                'Takip ettiğin hisse istediğin fiyata gelince e-posta',
+                'Her iş günü 08:30’da izleme listen için kısa özet',
+                '550+ BİST ve ABD hissesinde günlük analiz skoru',
+              ]}
+            />
           ) : null}
         </div>
       ))}
