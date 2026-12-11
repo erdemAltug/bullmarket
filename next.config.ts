@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/egitim/teknik-analiz/ai-firsat-skoru-nasil-okunur',
+        destination: '/egitim/teknik-analiz/analiz-skoru-nasil-okunur',
+        permanent: true,
+      },
+      {
         source: '/dashboard',
         destination: '/terminal',
         permanent: true,

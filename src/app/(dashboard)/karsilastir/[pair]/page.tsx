@@ -150,7 +150,7 @@ function findings(l: Side, r: Side, scores: Map<string, number>) {
     const [top, other] = sl >= sr ? [l, r] : [r, l];
     out.push({
       q: `Bullsye skoruna göre hangisi önde?`,
-      a: `Bugünkü Bullsye analiz skorunda ${top.symbol} ${scores.get(top.symbol)}/100, ${other.symbol} ${scores.get(other.symbol)}/100. Skor; momentum, hacim, değerleme ve analist hedefini birlikte tartan, her 15 dakikada güncellenen bir göstergedir.`,
+      a: `Bugünkü Bullsye analiz skorunda ${top.symbol} ${scores.get(top.symbol)}/100, ${other.symbol} ${scores.get(other.symbol)}/100. Skor; günlük momentum, gün içi fiyat konumu, işlem hacmi ve F/K değerlemesini birleştiren, yaklaşık 15 dakikada bir güncellenen bir tarama göstergesidir.`,
     });
   }
   return out;

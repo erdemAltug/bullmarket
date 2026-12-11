@@ -45,7 +45,7 @@ Bullsye'da dört tür alarm kurabilirsiniz:
 - **Fiyat üstü / fiyat altı:** Fiyat belirlediğiniz seviyeyi yukarı ya da aşağı geçince haber verir. En çok kullanılan türdür; destek, direnç, hedef fiyat ve zarar kes seviyeleri için idealdir.
 - **Günlük yüzde hareket:** Hisse gün içinde belirlediğiniz yüzdeden fazla yükselir ya da düşerse haber verir. "Portföyümdeki bir hisse %5'ten fazla düşerse bilmek istiyorum" diyorsanız bu türü seçin.
 - **RSI üstü / RSI altı:** RSI göstergesi belirlediğiniz değeri geçince haber verir. Örneğin RSI 30'un altına inince (aşırı satım bölgesi) ya da 70'in üstüne çıkınca (aşırı alım bölgesi). RSI'ın ne anlattığını [RSI dersimizde](/egitim/teknik-analiz/rsi-indikatoru-nedir) anlattık.
-- **Skor üstü:** Hissenin Bullsye analiz skoru belirlediğiniz seviyeyi geçince haber verir. Momentum, hacim, değerleme ve analist hedefini birlikte tartan [skor](/egitim/teknik-analiz/analiz-skoru-nasil-okunur), bir hissenin görünümü iyileştiğinde size erken sinyal verir.
+- **Skor üstü:** Hissenin Bullsye analiz skoru belirlediğiniz seviyeyi geçince haber verir. Günlük momentum, işlem hacmi ve F/K değerlemesini birleştiren [skor](/egitim/teknik-analiz/analiz-skoru-nasil-okunur), bir hissenin görünümü iyileştiğinde size erken sinyal verir.
 
 ## Adım adım hisse alarmı kurma
 
