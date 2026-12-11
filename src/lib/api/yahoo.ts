@@ -113,6 +113,34 @@ export async function fetchHistory(
   return lastSession(points, timeframe);
 }
 
+export type DividendEvent = { date: string; amount: number };
+
+/**
+ * Cash dividends per share over the last ~8 years, oldest first (Yahoo
+ * adjusts for splits / bonus issues). Empty when Yahoo has none.
+ */
+export const fetchDividendHistory = cache(async (symbol: string): Promise<DividendEvent[]> => {
+  try {
+    const chart = await yahooFinance.chart(
+      symbol,
+      { period1: new Date(Date.now() - 8 * 365 * 86_400_000), interval: '1mo', events: 'div' },
+      { validateResult: false }
+    );
+    const raw = (chart as { events?: { dividends?: unknown } }).events?.dividends;
+    const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? Object.values(raw) : [];
+    return list
+      .map((d) => d as { amount?: number; date?: Date | string | number })
+      .filter((d) => typeof d.amount === 'number' && d.amount > 0 && d.date != null)
+      .map((d) => ({
+        date: new Date(typeof d.date === 'number' && d.date < 1e12 ? d.date * 1000 : d.date!).toISOString().slice(0, 10),
+        amount: d.amount!,
+      }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  } catch {
+    return [];
+  }
+});
+
 /**
  * Request-scoped memo: generateMetadata and the page both read fundamentals
  * for the same symbol, so the Yahoo round trip happens once per render.

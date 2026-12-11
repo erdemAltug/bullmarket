@@ -162,16 +162,19 @@ export function buildMainSitemap(): MetadataRoute.Sitemap {
 }
 
 /**
- * One indexable URL per symbol. Hedef / temettü / bilanço stay linked from
- * the symbol page and are noindex when the distinctive data is missing.
+ * Core symbols plus their hedef-fiyat and temettü pages: hedef-fiyat is the
+ * best-ranking page type (avg pos ~17) and "X temettü" queries had no page in
+ * the sitemap. Bilanço stays link-only.
  */
 export function buildBistMatrixEntries(): MetadataRoute.Sitemap {
   const symbols = SEO_BIST_TICKERS.filter(
     (s) => !s.startsWith('XU') && isCoreBistSymbol(s)
   );
-  return symbols.map((symbol) =>
-    entry(`/bist/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
-  );
+  return symbols.flatMap((symbol) => [
+    entry(`/bist/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 }),
+    entry(`/bist/${symbol}/hedef-fiyat`, { changeFrequency: 'daily', priority: 0.85 }),
+    entry(`/bist/${symbol}/temettu`, { changeFrequency: 'weekly', priority: 0.75 }),
+  ]);
 }
 
 /** @deprecated use shards — kept for backward URL */
@@ -184,9 +187,10 @@ export function buildBistSitemapChunks(): MetadataRoute.Sitemap[] {
 }
 
 export function buildNasdaqSitemap(): MetadataRoute.Sitemap {
-  return SEO_US_TICKERS.filter(isCoreUsSymbol).map((symbol) =>
-    entry(`/nasdaq/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 })
-  );
+  return SEO_US_TICKERS.filter(isCoreUsSymbol).flatMap((symbol) => [
+    entry(`/nasdaq/${symbol}`, { changeFrequency: 'hourly', priority: 0.9 }),
+    entry(`/nasdaq/${symbol}/hedef-fiyat`, { changeFrequency: 'daily', priority: 0.8 }),
+  ]);
 }
 
 export function buildNasdaqSitemapChunks(): MetadataRoute.Sitemap[] {
