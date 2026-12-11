@@ -1,52 +1,68 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { buildComparePairs } from '@/lib/seo/compare-pairs';
+import { buildComparePairs, type ComparePair } from '@/lib/seo/compare-pairs';
 import { absoluteCanonical } from '@/lib/seo/canonical';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 
 export const revalidate = 86_400;
 
+const YEAR = new Date().getFullYear();
+const TITLE = `Hisse Karşılaştırma ${YEAR}: Hangisi Daha İyi? Sektör Sektör X vs Y`;
+const DESCRIPTION =
+  'THYAO mu PGSUS mu, AKBNK mı ISCTR mı, NVDA mı AMD mi? Aynı sektördeki hisseleri F/K, PD/DD, temettü, 1 yıllık getiri ve Bullsye skoruyla yan yana karşılaştır.';
+
 export const metadata: Metadata = {
-  title: { absolute: 'Hisse Karşılaştırma Motoru | Bullsye' },
-  description:
-    'THYAO vs PGSUS, AKBNK vs ISCTR, NVDA vs AMD — sektörel programmatic kıyas sayfaları. F/K, getiri, temettü yan yana.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: withLangAlternates('/karsilastir'),
-  openGraph: {
-    title: 'Hisse Karşılaştırma Motoru | Bullsye',
-    url: absoluteCanonical('/karsilastir'),
-  },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: absoluteCanonical('/karsilastir') },
 };
+
+function groups(pairs: ComparePair[]) {
+  const map = new Map<string, { title: string; market: string; items: ComparePair[] }>();
+  for (const p of pairs) {
+    const title = p.sectorTr ?? (p.market === 'us' ? 'ABD popüler' : 'BİST');
+    const key = `${p.market}:${title}`;
+    if (!map.has(key)) map.set(key, { title, market: p.market, items: [] });
+    map.get(key)!.items.push(p);
+  }
+  return [...map.values()].sort((x, y) => (x.market === y.market ? 0 : x.market === 'bist' ? -1 : 1));
+}
 
 export default function KarsilastirIndexPage() {
   const pairs = buildComparePairs();
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <h1 className="text-3xl font-semibold">Karşılaştırma motoru</h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          Sektör içi yüksek niyetli X vs Y sayfaları. İnteraktif araç:{' '}
+    <div className="mx-auto max-w-4xl space-y-8">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">Hisse karşılaştırma</h1>
+        <p className="text-sm leading-relaxed text-[var(--muted)]">
+          Aynı sektördeki {pairs.length} hisse çifti: hangisi daha ucuz, hangisi daha çok temettü
+          veriyor, son bir yılda hangisi kazandırdı? Listede olmayan iki hisse için{' '}
           <Link href="/compare" className="text-[var(--accent)] hover:underline">
-            /compare
+            interaktif karşılaştırma aracı
           </Link>
+          .
         </p>
       </header>
-      <ul className="grid gap-2 sm:grid-cols-2">
-        {pairs.map((p) => (
-          <li key={p.slug}>
-            <Link
-              href={`/karsilastir/${p.slug}`}
-              className="block rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-medium hover:border-[var(--accent)]/40"
-            >
-              {p.a} vs {p.b}
-              {p.sectorTr ? (
-                <span className="mt-0.5 block text-xs font-normal text-[var(--muted)]">
-                  {p.sectorTr}
-                </span>
-              ) : null}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {groups(pairs).map((g) => (
+        <section key={`${g.market}-${g.title}`} className="space-y-2">
+          <h2 className="text-sm font-semibold">
+            {g.market === 'us' && g.title !== 'ABD popüler' ? `ABD · ${g.title}` : g.title}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {g.items.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/karsilastir/${p.slug}`}
+                  className="inline-block rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-sm hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+                >
+                  {p.a} vs {p.b}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
