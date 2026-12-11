@@ -6,6 +6,7 @@ import {
   FaqSchema,
 } from '@/components/seo/FinancialSchema';
 import { RelatedSymbolRail } from '@/components/seo/RelatedSymbolRail';
+import { SeoSignupCard } from '@/components/seo/SeoSignupCard';
 import { HeaderScoreBadge } from '@/components/seo/HeaderScoreBadge';
 import { SymbolActionBar } from '@/components/asset/SymbolActionBar';
 import { SymbolMatrixNav } from '@/components/seo/SymbolMatrixNav';
@@ -208,6 +209,19 @@ export function AssetSeoShell({
           />
         ) : null}
       </div>
+
+      {kind === 'bist' || kind === 'us' ? (
+        <SeoSignupCard
+          where="symbol"
+          symbol={symbol}
+          title={`${symbol} için ücretsiz alarm kur, hareket edince e-postayla haber al`}
+          bullets={[
+            `${symbol} belirlediğin fiyata gelince ya da sert düşünce e-posta`,
+            'Analiz skoru belirlediğin seviyeyi geçince bildirim',
+            'Her iş günü 08:30’da izleme listen için özet',
+          ]}
+        />
+      ) : null}
 
       <AssetReturnLoop symbol={symbol} name={name} href={selfPath} />
 

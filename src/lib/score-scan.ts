@@ -1,6 +1,6 @@
 import 'server-only';
-import { and, desc, eq, gte, sql } from 'drizzle-orm';
-import { getDb } from '@/db';
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import { getDb, isDatabaseConfigured } from '@/db';
 import { marketScores, scoreHistory } from '@/db/schema';
 import { scoreOpportunity } from '@/lib/ai-opportunity';
 import { getBistBoard, getLiveMarketItems } from '@/lib/market-live';
@@ -93,6 +93,20 @@ export async function getScoreHistory(symbol: string, days = 90) {
     .where(and(eq(scoreHistory.symbol, symbol), gte(scoreHistory.day, since)))
     .orderBy(scoreHistory.day);
   return rows;
+}
+
+/** Latest scores for display tickers ("THYAO", "NVDA") in one category. */
+export async function getScoresByDisplay(symbols: string[], category: 'BIST' | 'US') {
+  if (!symbols.length || !isDatabaseConfigured()) return new Map<string, number>();
+  try {
+    const rows = await getDb()
+      .select({ displaySymbol: marketScores.displaySymbol, score: marketScores.score })
+      .from(marketScores)
+      .where(and(eq(marketScores.category, category), inArray(marketScores.displaySymbol, symbols)));
+    return new Map(rows.map((r) => [r.displaySymbol, r.score]));
+  } catch {
+    return new Map<string, number>();
+  }
 }
 
 /** Top latest scores, optionally per category. */

@@ -9,6 +9,7 @@ import {
 } from '@/components/seo/FinancialSchema';
 import { BistMatrixShell } from '@/components/seo/BistMatrixShell';
 import { RelatedSymbolRail } from '@/components/seo/RelatedSymbolRail';
+import { SeoSignupCard } from '@/components/seo/SeoSignupCard';
 import { fetchFundamentals, fetchQuotes } from '@/lib/api/yahoo';
 import { fromLiveFundamentals } from '@/lib/analystData';
 import { withLangAlternates } from '@/lib/seo/hreflang';
@@ -245,6 +246,17 @@ export default async function BistTargetPricePage({ params }: Props) {
             ))}
           </dl>
         </section>
+
+        <SeoSignupCard
+          where="target"
+          symbol={symbol}
+          title={`${symbol} hedef fiyata yaklaşınca haber al`}
+          bullets={[
+            `${symbol} istediğin fiyata gelince e-posta alarmı`,
+            'Günlük % hareket ya da skor eşiği aşılınca bildirim',
+            'Her iş günü 08:30’da izleme listen için özet',
+          ]}
+        />
 
         <RelatedSymbolRail symbol={symbol} kind="bist" />
       </BistMatrixShell>

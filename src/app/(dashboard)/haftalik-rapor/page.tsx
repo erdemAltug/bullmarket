@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { MarketScoreRow } from '@/db/schema';
+import { SeoSignupCard } from '@/components/seo/SeoSignupCard';
 import { ShareBar } from '@/components/seo/ShareBar';
 import { withLangAlternates } from '@/lib/seo/hreflang';
 import { hubOgImages } from '@/lib/seo/og';
@@ -198,6 +199,16 @@ export default async function WeeklyReportPage() {
           Rapor şu an hazırlanıyor. Birkaç dakika sonra tekrar bak.
         </p>
       )}
+
+      <SeoSignupCard
+        where="weekly"
+        title="Takip ettiğin hisselerin skoru değişince ilk sen bil"
+        bullets={[
+          'Skor belirlediğin seviyeyi geçince e-posta',
+          'Her iş günü 08:30’da izleme listen için özet',
+          'Fiyat ve günlük % hareket alarmları, ücretsiz',
+        ]}
+      />
 
       <section className="space-y-2 text-sm leading-relaxed text-[var(--muted)]">
         <h2 className="text-lg font-semibold text-[var(--foreground)]">Bu rapor nasıl okunur?</h2>

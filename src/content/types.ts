@@ -1,10 +1,18 @@
 export type ContentLevel = 'baslangic' | 'orta' | 'ileri';
 
+export type ContentBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] };
+
 export interface ContentSection {
   id: string;
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Body in source order (markdown content). Renderers prefer this. */
+  blocks?: ContentBlock[];
 }
 
 export interface ToolCta {

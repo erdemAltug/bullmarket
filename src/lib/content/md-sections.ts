@@ -15,63 +15,87 @@ export function slugifyHeading(heading: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** Split markdown body into ContentSection[] using ## headings. */
+/**
+ * Split markdown body into ContentSection[] using ## headings. Inside a
+ * section, paragraphs, ### subheadings and bullet / numbered lists keep their
+ * order in `blocks`; `paragraphs` and `bullets` stay for schema text.
+ */
 export function markdownToSections(body: string): ContentSection[] {
   const lines = body.replace(/\r\n/g, '\n').trim().split('\n');
   const sections: ContentSection[] = [];
   let current: ContentSection | null = null;
   let paraBuf: string[] = [];
-  let bullets: string[] = [];
+  let list: { type: 'ul' | 'ol'; items: string[] } | null = null;
 
   function flushPara() {
     if (!current) return;
     const text = paraBuf.join(' ').trim();
-    if (text) current.paragraphs.push(text);
+    if (text) {
+      current.paragraphs.push(text);
+      current.blocks!.push({ type: 'p', text });
+    }
     paraBuf = [];
   }
 
-  function flushBullets() {
-    if (!current || !bullets.length) return;
-    current.bullets = [...(current.bullets ?? []), ...bullets];
-    bullets = [];
+  function flushList() {
+    if (!current || !list || !list.items.length) {
+      list = null;
+      return;
+    }
+    current.bullets = [...(current.bullets ?? []), ...list.items];
+    current.blocks!.push({ type: list.type, items: list.items });
+    list = null;
   }
 
   for (const line of lines) {
     const h2 = /^##\s+(.+)$/.exec(line);
     if (h2) {
       flushPara();
-      flushBullets();
+      flushList();
       if (current) sections.push(current);
       const heading = h2[1].trim();
       current = {
         id: slugifyHeading(heading),
         heading,
         paragraphs: [],
+        blocks: [],
       };
       continue;
     }
 
     if (!current) continue;
 
-    const bullet = /^[-*]\s+(.+)$/.exec(line);
-    if (bullet) {
+    const h3 = /^###\s+(.+)$/.exec(line);
+    if (h3) {
       flushPara();
-      bullets.push(bullet[1].trim());
+      flushList();
+      current.blocks!.push({ type: 'h3', text: h3[1].trim() });
+      continue;
+    }
+
+    const bullet = /^[-*]\s+(.+)$/.exec(line);
+    const numbered = /^\d+[.)]\s+(.+)$/.exec(line);
+    if (bullet || numbered) {
+      flushPara();
+      const type = bullet ? 'ul' : 'ol';
+      if (list && list.type !== type) flushList();
+      list ??= { type, items: [] };
+      list.items.push((bullet ?? numbered)![1].trim());
       continue;
     }
 
     if (line.trim() === '') {
       flushPara();
-      flushBullets();
+      flushList();
       continue;
     }
 
-    flushBullets();
+    flushList();
     paraBuf.push(line.trim());
   }
 
   flushPara();
-  flushBullets();
+  flushList();
   if (current) sections.push(current);
   return sections;
 }
