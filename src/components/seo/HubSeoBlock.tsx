@@ -106,7 +106,7 @@ export const SIGNALS_HUB_SEO: HubSeoContent = {
   links: [
     { href: '/firsatlar', label: 'Skor taraması' },
     { href: '/egitim/teknik-analiz/rsi-indikatoru-nedir', label: 'RSI dersi' },
-    { href: '/egitim/teknik-analiz/ai-firsat-skoru-nasil-okunur', label: 'Analiz skoru' },
+    { href: '/egitim/teknik-analiz/analiz-skoru-nasil-okunur', label: 'Analiz skoru' },
     { href: '/blog/ucretsiz-ai-sinyal-nasil-kullanilir', label: 'Sinyal rehberi' },
     { href: '/bist', label: 'BİST tarayıcısı' },
   ],

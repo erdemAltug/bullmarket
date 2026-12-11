@@ -146,7 +146,7 @@ Sinyal radarı, gerçek zamanlı verileri gösterir ve alım/ satım sinyallerin
 
 [Fırsat skoru (0–100)](https://bullsye.app/firsatlar) 0‑100 aralığında puanlanır. 80‑90 aralığında yüksek, 70‑79 orta, 60‑69 düşük ve 50‑59 çok düşük olarak sınıflandırılır. Kullanıcı, bu puanları alım kararına göre filtreleyebilir.
 
-[Fırsat skoru nasıl okunur](https://bullsye.app/egitim/teknik-analiz/ai-firsat-skoru-nasil-okunur) 0‑100 aralığında puanlanır. 80‑90 aralığında yüksek, 70‑79 orta, 60‑69 düşük ve 50‑59 çok düşük olarak sınıflandırılır. Kullanıcı, bu puanları alım kararına göre filtreleyebilir.
+[Fırsat skoru nasıl okunur](https://bullsye.app/egitim/teknik-analiz/analiz-skoru-nasil-okunur) 0‑100 aralığında puanlanır. 80‑90 aralığında yüksek, 70‑79 orta, 60‑69 düşük ve 50‑59 çok düşük olarak sınıflandırılır. Kullanıcı, bu puanları alım kararına göre filtreleyebilir.
 
 Fırsat masası, canlı skorları ve tarihsel performansı gösterir. Analist hedef fiyatları, temel analizle desteklenir. Kullanıcı, Bullsye ile strateji oluşturabilir ve portföyünü optimize edebilir.
 

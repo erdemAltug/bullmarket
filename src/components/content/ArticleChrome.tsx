@@ -145,8 +145,8 @@ export function ArticleMeta({
       {level ? (
         <>
           <span aria-hidden>·</span>
-          <span className="rounded border border-zinc-700 px-1.5 py-0.5 uppercase">
-            {level}
+          <span className="rounded border border-zinc-700 px-1.5 py-0.5">
+            {levelLabel(level)}
           </span>
         </>
       ) : null}
@@ -287,18 +287,28 @@ export function FaqBlock({
   );
 }
 
+const LEVEL_LABELS: Record<string, string> = {
+  baslangic: 'Başlangıç',
+  orta: 'Orta',
+  ileri: 'İleri',
+};
+
+export function levelLabel(level: string): string {
+  return LEVEL_LABELS[level] ?? level;
+}
+
 export function LevelBadge({ level }: { level: string }) {
   return (
     <span
       className={cn(
-        'rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase',
+        'rounded-full border px-2 py-0.5 text-[10px] font-bold',
         level === 'baslangic' &&
           'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
         level === 'orta' && 'border-amber-500/30 bg-amber-500/10 text-amber-300',
         level === 'ileri' && 'border-rose-500/30 bg-rose-500/10 text-rose-300'
       )}
     >
-      {level}
+      {levelLabel(level)}
     </span>
   );
 }

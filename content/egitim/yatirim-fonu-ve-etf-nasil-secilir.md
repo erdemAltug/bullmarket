@@ -2,46 +2,64 @@
 slug: yatirim-fonu-ve-etf-nasil-secilir
 category: borsa-temelleri
 categoryTitle: Borsa & Hisse Temelleri
-title: Yatırım Fonu ve ETF Nasıl Seçilir? TEFAS + Küresel ETF Rehberi
-description: TEFAS fonları ile VOO, QQQ gibi ETF’ler arasındaki farklar, seçim kriterleri ve Bullsye Fonlar masasında karşılaştırmalı takip.
+title: 'Yatırım Fonu ve ETF Nasıl Seçilir? 2026 Kontrol Listesi (TEFAS + ABD ETF)'
+description: 'Yatırım fonu mu ETF mi, hangisi kime uygun? Fon ve ETF arasındaki farklar, masraf oranının etkisi, endeks fonu, aktif ve pasif yönetim, TEFAS ve ABD ETF seçimi için 7 maddelik kontrol listesi.'
 keywords:
   - yatırım fonu nasıl seçilir
   - TEFAS fon
   - ETF nedir
   - VOO QQQ
+  - fon mu etf mi
+  - etf nedir
+  - en iyi etf nasıl seçilir
+  - endeks fonu
 level: baslangic
 publishedAt: '2026-08-01'
-updatedAt: '2026-08-02'
-readingMinutes: 8
+updatedAt: '2026-12-11'
+readingMinutes: 9
 toolCta:
   href: /fon
   label: Fonlar & ETF Masasını Aç
   blurb: TEFAS pay değeri ve küresel ETF fiyatlarını aynı screener’da filtreleyip karşılaştırın.
 faqs:
-  - question: Fon ile hisse aynı şey midir?
-    answer: Hayır. Fon, birçok varlığı bir arada tutan bir sepet ürünüdür; hisse tek bir şirketin ortaklık payıdır.
-  - question: ETF Türkiye’de nasıl alınır?
-    answer: Küresel ETF’ler genelde yurt dışı piyasa erişimi olan aracı kurum hesabıyla alınır. Bullsye fiyat ve tarama katmanını sağlar; emir aracı kurumunuzdadır.
+  - question: 'Fon ile hisse aynı şey midir?'
+    answer: 'Hayır. Hisse tek bir şirketin ortaklık payıdır. Fon ise birçok varlığı bir arada tutan ve profesyonel olarak yönetilen bir sepettir; tek bir şirketin riskini dağıtır.'
+  - question: 'ETF Türkiye''den nasıl alınır?'
+    answer: 'ABD''de işlem gören ETF''ler, yurt dışı piyasalara erişim sunan aracı kurum hesaplarıyla alınır. Borsa İstanbul''da işlem gören ETF''ler ise normal hisse gibi yatırım hesabınızdan alınabilir.'
+  - question: 'Aktif fon mu pasif endeks fonu mu?'
+    answer: 'Pasif endeks fonları genellikle daha düşük masraflıdır ve endeksin getirisini yakalamayı hedefler. Aktif fonlar endeksi geçmeyi dener ama daha yüksek ücret alır. Uzun vadede aktif fonların önemli bir kısmının endeksin gerisinde kaldığı, birçok araştırmada gösterilmiştir.'
 ---
+## Yatırım fonu ve ETF arasındaki farklar
 
-## Fon ve ETF farkı
+İkisi de birçok varlığı bir arada tutan sepetlerdir, ama işleyişleri farklıdır:
 
-Yatırım fonu, profesyonel yönetilen bir sepet; ETF ise borsada işlem gören, genellikle endeksi izleyen bir fondur. Türkiye’de TEFAS üzerinden birçok yerli fonun pay değeri günlük yayınlanır. Küresel tarafta VOO, QQQ, SPY, SCHD gibi ürünler ABD piyasasında işlem görür.
+- **Alım-satım zamanı:** Yatırım fonları günde bir kez açıklanan fiyattan işlem görür. ETF'ler borsada gün içinde, hisse gibi anlık fiyattan alınıp satılır.
+- **Yönetim tarzı:** Yatırım fonlarının çoğu aktif yönetilir: fon yöneticisi hangi varlıkların alınacağına karar verir. ETF'lerin çoğu pasiftir ve bir endeksi izler.
+- **Maliyet:** Pasif ETF'lerin yıllık masrafı genellikle aktif fonlardan belirgin şekilde düşüktür.
+- **Erişim:** TEFAS fonları Türkiye'deki banka ve aracı kurumlardan TL ile alınır. ABD ETF'leri dolar cinsindendir ve yurt dışı işlem hesabı gerektirir.
 
-Bullsye Fonlar masası bu iki dünyayı aynı tarama dilinde birleştirir: kategori filtresi, fiyat/değişim ve detay sayfası.
+## Hangi ihtiyaç için hangisi?
 
-## Seçerken bakılacaklar
+- **"Piyasanın getirisini düşük maliyetle almak istiyorum":** Endeks fonları ve endeks ETF'leri. Örneğin ABD'de S&P 500 ya da NASDAQ 100 endeksini izleyen ETF'ler.
+- **"Düzenli temettü geliri istiyorum":** Temettü odaklı ETF'ler ya da yüksek temettü veren hisselerden oluşan fonlar.
+- **"Kısa vadede nakdimi değerlendirmek istiyorum":** Para piyasası fonları.
+- **"TL'de kalarak yabancı hisseye yatırım yapmak istiyorum":** TEFAS'taki yabancı hisse senedi fonları.
+- **"Altına yatırım yapmak istiyorum":** Altın fonları ve altın ETF'leri. Ayrıntılar [altın yatırımı rehberimizde](/egitim/yatirim-araclari/altin-yatirimi-yollari).
 
-- Amaç: emeklilik birikimi mi, temettü akışı mı, büyüme mi?
-- Maliyet: yönetim ücreti ve spreadi uzun vadede getiriyi yer
-- Likidite: kolay alıp satabildiğiniz ürünleri tercih edin
-- Çeşitlendirme: tek sektöre kilitlenmeyin
-- Para birimi: TRY mi USD mi — kur riskini bilinçli alın
+## 7 maddelik seçim kontrol listesi
 
-## Bullsye’da pratik akış
+1. **Amaç ve vade:** Bu parayı ne zaman ve ne için kullanacaksınız? Kısa vadeli para hisse fonunda durmamalı.
+2. **Ne tutuyor?** Fonun izahnamesine ve portföy dağılımına bakın. Adı "teknoloji" olan bir fonun gerçekte neler tuttuğu sizi şaşırtabilir.
+3. **Masraf oranı:** Aynı türdeki fonlar arasında masraf farkı, 10 yılda getiriyi ciddi ölçüde değiştirir. Örnek hesabı [TEFAS rehberimizde](/egitim/yatirim-araclari/tefas-fon-nasil-alinir) gösterdik.
+4. **Getirinin tutarlılığı:** 1, 3 ve 5 yıllık getirilere birlikte bakın. Tek yılın birincisi ertesi yıl sonuncu olabilir.
+5. **Büyüklük ve likidite:** Çok küçük fonlar kapanabilir, işlem hacmi düşük ETF'lerde alış-satış farkı yüksek olabilir.
+6. **Para birimi:** TL mi, dolar mı? Kur riskini bilinçli olarak alın.
+7. **Vergi:** Fon türüne göre stopaj oranları değişebilir. Güncel oranları aracı kurumunuzdan teyit edin.
 
-Fonlar hub’ında TEFAS ve ETF sayılarını görün, screener’da filtreleyin, ilgilendiğiniz kodun detayına gidin. Sonra Eğitim’deki temettü veya F/K dersleriyle temel kavramları pekiştirin; Fırsat / Sinyal araçlarıyla hisse tarafını ayırın — fon sepeti ile tek hisse riski farklıdır.
+## Portföyün çekirdeği olarak fonlar
 
-## Kimler için uygun?
+Birçok yatırımcı portföyünü "çekirdek ve uydu" yaklaşımıyla kurar: varlıkların büyük kısmı düşük maliyetli, geniş kapsamlı fon ya da ETF'lerde durur (çekirdek), daha küçük bir kısım ise seçilmiş hisselere ayrılır (uydu). Bu yaklaşım tek hisse riskini sınırlarken, hisse seçmek isteyenlere de alan bırakır.
 
-Zamanı sınırlı, tek hisse seçmek istemeyen veya endeks getirisine yakın kalmak isteyen yatırımcılar için fon/ETF doğal bir katmandır. “Hepsi veya hiç” değil; portföyün çekirdeği olabilir.
+Hisse tarafını seçerken [hisse karşılaştırma](/karsilastir) sayfaları ve [en yüksek skorlu BİST hisseleri](/bist/en-yuksek-skorlu-hisseler) listesi iyi bir başlangıç noktasıdır. Fonları ve ETF'leri koduyla aramak, grafiklerini ve getirilerini incelemek için Bullsye [fon masasını](/fon) kullanabilirsiniz.
+
+Bu içerik eğitim amaçlıdır, yatırım tavsiyesi değildir.

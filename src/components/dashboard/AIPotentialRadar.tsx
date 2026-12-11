@@ -224,7 +224,7 @@ export function AIPotentialRadar({
                 </p>
               ) : null}
               <Link
-                href="/egitim/teknik-analiz/ai-firsat-skoru-nasil-okunur"
+                href="/egitim/teknik-analiz/analiz-skoru-nasil-okunur"
                 className="mt-2 inline-block text-[10px] text-emerald-400 hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >

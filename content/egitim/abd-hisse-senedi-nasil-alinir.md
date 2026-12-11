@@ -2,18 +2,21 @@
 slug: abd-hisse-senedi-nasil-alinir
 category: yatirim-araclari
 categoryTitle: Fonlar & Yatırım Araçları
-title: "Türkiye'den ABD Hissesi Nasıl Alınır? NASDAQ ve S&P 500'e Yatırım"
-description: "Türkiye'den Apple, NVIDIA gibi ABD hisseleri nasıl alınır? Yurt dışı işlem hesabı, yabancı hisse fonları, ETF, vergi ve komisyon. Adım adım rehber."
+title: 'Türkiye''den ABD Hissesi Nasıl Alınır? 2026 Rehberi: 3 Yol, Maliyet ve Vergi'
+description: 'Türkiye''den Apple, NVIDIA, Tesla gibi ABD hisseleri nasıl alınır? Yurt dışı işlem hesabı, TEFAS yabancı hisse fonları ve ETF karşılaştırması, örnek maliyet hesabı, W-8BEN, seans saatleri ve vergi.'
 keywords:
   - abd hisse nasıl alınır
   - nasdaq hisse nasıl alınır
   - türkiyeden amerikan borsası
   - yabancı hisse senedi alma
   - s&p 500 nasıl yatırım yapılır
+  - amerikan hissesi nasıl alınır
+  - nvidia hissesi nasıl alınır
+  - yurt dışı hisse nasıl alınır
 level: baslangic
 publishedAt: '2026-11-04'
-updatedAt: '2026-11-04'
-readingMinutes: 7
+updatedAt: '2026-12-11'
+readingMinutes: 10
 toolCta:
   href: /nasdaq
   label: NASDAQ Hisselerini İncele
@@ -25,6 +28,10 @@ faqs:
     answer: Evet. ABD, yabancı yatırımcıların temettülerinden kaynakta vergi keser; Türkiye ile vergi anlaşması kapsamında oran genellikle yüzde 20'dir. Türkiye'deki beyan yükümlülükleri için bir mali müşavire danışın.
   - question: En kolay yol hangisi?
     answer: Yatırım hesabınız varsa TEFAS'taki yabancı hisse senedi fonları en kolay yoldur; döviz hesabı ve ayrı platform gerekmez.
+  - question: 'ABD hissesi almak için en az ne kadar para gerekir?'
+    answer: 'Doğrudan alımda en az 1 adet pay almanız gerekir; kesirli pay sunan kurumlarda birkaç dolarla bile başlanabilir. TEFAS fonlarında ise alt sınır genellikle 1 paydır.'
+  - question: 'ABD borsası saat kaçta açılır?'
+    answer: 'Türkiye saatiyle ABD''de yaz saati uygulanırken (Mart-Kasım) 16:30-23:00, kış döneminde 17:30-00:00 arasında açıktır.'
 ---
 
 ## ABD hisselerine yatırımın 3 yolu
@@ -67,5 +74,43 @@ Vergi kuralları değişebilir; kesin bilgi için bir mali müşavire danışın
 ## ABD hisselerini nerede takip ederim?
 
 Bullsye [NASDAQ sayfasında](/nasdaq) ABD hisselerinin canlı fiyatını, analist hedef fiyatlarını ve analiz skorunu Türkçe görebilir, fiyat alarmı kurabilirsiniz.
+
+## Hangi yol kime uygun?
+
+- **Tek tek hisse seçmek istiyorsanız:** Yurt dışı işlem hesabı. NVIDIA, Apple ya da Tesla gibi belirli şirketlere doğrudan ortak olursunuz.
+- **Dolar hesabıyla uğraşmak istemiyorsanız:** TEFAS'taki yabancı hisse fonları. TL ile alır, TL ile satarsınız; kur etkisi fon fiyatına yansır.
+- **Geniş bir sepete düşük maliyetle yatırım istiyorsanız:** S&P 500 ya da NASDAQ 100 endeksini izleyen ETF'ler. Tek işlemle yüzlerce şirkete yatırım yapmış olursunuz.
+
+Birçok yatırımcı bunları birlikte kullanır: portföyün ana gövdesi bir endeks ETF'inde ya da fonda, küçük bir kısmı da seçilmiş birkaç hissede.
+
+## Örnek maliyet hesabı: 1.000 dolarlık NVIDIA alımı
+
+Yurt dışı işlem hesabıyla 1.000 dolarlık NVIDIA hissesi aldığınızı düşünelim:
+
+- **Kur çevirme:** TL'yi dolara çevirirken kurum, piyasa kuruna göre bir makas uygular. Binde 5'lik bir makas 1.000 dolarda yaklaşık 5 dolar demektir.
+- **Alım komisyonu:** Kurumlar ya işlem başı sabit ücret ya da tutarın binde birkaçı kadar komisyon alır.
+- **Satışta yine komisyon ve kur çevirme:** Parayı TL'ye çevirmek isterseniz makas tekrar uygulanır.
+
+Toplamda gidiş-dönüş maliyeti yüzde 1-2'yi bulabilir. Bu yüzden çok sık al-sat yapmak, ABD hisselerinde getiriyi Türkiye'ye göre daha hızlı eritir. Kurum seçerken kur makasını, komisyonu ve varsa aylık saklama ücretini birlikte karşılaştırın.
+
+## W-8BEN formu nedir?
+
+W-8BEN, ABD vergi sisteminde yabancı yatırımcı olduğunuzu beyan ettiğiniz formdur. Hesap açılışında aracı kurum dijital olarak doldurtur. Bu form sayesinde temettülerden kesilen ABD vergisi, Türkiye ile ABD arasındaki çifte vergilendirmeyi önleme anlaşmasındaki oranla sınırlı kalır. Formun süresi dolduğunda kurum yenilemenizi ister.
+
+## ABD hissesi seçerken nelere bakılır?
+
+- **Şirketin işi ve rekabet gücü:** Ürünleri neden tercih ediliyor, rakiplerine göre avantajı ne?
+- **Büyüme:** Son yıllarda satış ve kâr ne kadar büyüdü?
+- **Değerleme:** [F/K oranı](/egitim/borsa-temelleri/fk-orani-nedir) sektör ortalamasına ve şirketin kendi geçmişine göre nerede?
+- **Analist beklentisi:** Her ABD hissesinin Bullsye sayfasında analistlerin ortalama hedef fiyatını görebilirsiniz; örneğin [NVIDIA hedef fiyat](/nasdaq/NVDA/hedef-fiyat) sayfası.
+- **Benzerleriyle karşılaştırma:** [NVDA vs AMD](/karsilastir/amd-vs-nvda) gibi karşılaştırma sayfaları F/K, getiri ve temettüyü yan yana koyar.
+
+## Kur riski: dolar bazlı düşünün
+
+ABD hissesi aldığınızda iki ayrı getiri kaynağınız olur: hissenin dolar cinsinden değişimi ve doların TL karşısındaki değişimi. Hisse dolar bazında yerinde saysa bile dolar TL karşısında değer kazanırsa TL bazında kazanırsınız; tersi de geçerlidir. Performansınızı ölçerken dolar bazlı ve TL bazlı getiriyi ayrı ayrı takip edin.
+
+## Takip etmeyi kolaylaştırın
+
+ABD seansı Türkiye'de akşam saatlerine denk geldiği için gün içinde sürekli ekrana bakmak zordur. Takip ettiğiniz ABD hisseleri için [fiyat alarmı](/egitim/borsa-temelleri/hisse-alarmi-nasil-kurulur) kurarsanız, önemli bir seviye geldiğinde e-postayla haber alırsınız. [NASDAQ'ta bugün en çok yükselen hisseler](/nasdaq/en-cok-yukselen-hisseler) listesi de günün öne çıkanlarını hızlıca görmenizi sağlar.
 
 Bu içerik eğitim amaçlıdır, yatırım tavsiyesi değildir.
