@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { authClient } from '@/lib/auth/client';
 import { trackEvent } from '@/lib/analytics';
+import { flushDigestOptIn, rememberDigestOptIn } from '@/lib/growth/digest-optin';
 import { DEFAULT_WATCHLIST } from '@/hooks/useWatchlist.shared';
 import { cn } from '@/lib/utils';
 import { BETA_AUTH_HEADLINE, BETA_AUTH_SUBTITLE } from '@/lib/beta';
@@ -108,6 +109,8 @@ export function AuthModal({
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [digestOptIn, setDigestOptIn] = useState(true);
+  const signupIntent = growthMode || tab === 'register';
 
   useEffect(() => {
     if (!open) return;
@@ -122,6 +125,7 @@ export function AuthModal({
     await qc.invalidateQueries({ queryKey: ['alerts'] });
     await qc.invalidateQueries({ queryKey: ['portfolio'] });
     trackEvent('registration_completed', { method: 'email_or_session' });
+    await flushDigestOptIn('signup');
     onOpenChange(false);
     setPassword('');
     setError(null);
@@ -133,6 +137,7 @@ export function AuthModal({
 
   async function onGoogle() {
     setError(null);
+    rememberDigestOptIn(signupIntent && digestOptIn);
     setPending(true);
     try {
       const { error: err } = await authClient.signIn.social({
@@ -152,6 +157,7 @@ export function AuthModal({
     setError(null);
     setPending(true);
     try {
+      rememberDigestOptIn(tab === 'register' && digestOptIn);
       if (tab === 'register') {
         const { error: err } = await authClient.signUp.email({
           email,
@@ -222,6 +228,23 @@ export function AuthModal({
               </button>
             ))}
           </div>
+
+          {signupIntent ? (
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[var(--accent)]/25 bg-[var(--glow-up)] px-3 py-2.5 text-xs leading-snug text-[var(--foreground)]">
+              <input
+                type="checkbox"
+                checked={digestOptIn}
+                onChange={(e) => setDigestOptIn(e.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+              />
+              <span>
+                <strong className="font-semibold">Sabah özetini e-postayla gönder.</strong>{' '}
+                <span className="text-[var(--muted)]">
+                  Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi ve nedeni. Tek tıkla çıkabilirsin.
+                </span>
+              </span>
+            </label>
+          ) : null}
 
           <button
             type="button"

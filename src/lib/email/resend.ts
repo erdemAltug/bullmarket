@@ -275,3 +275,38 @@ export async function sendPortfolioReportEmail(input: {
     return { ok: false, error: e instanceof Error ? e.message : 'send failed' };
   }
 }
+
+/** Double opt-in mail for the e-mail-only (no account) morning digest. */
+export async function sendDigestConfirmEmail(input: {
+  to: string;
+  confirmUrl: string;
+}): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  const resend = getResend();
+  if (!resend) return { ok: false, skipped: true };
+  const url = esc(input.confirmUrl);
+  try {
+    const { error } = await resend.emails.send({
+      from: fromAddress(),
+      to: input.to,
+      subject: 'Bullsye sabah özeti · aboneliğini onayla',
+      html: `
+        <div style="font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:24px;background:#09090b;color:#e4e4e7;border-radius:12px">
+          <p style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#34d399;margin:0 0 12px">Bullsye Sabah Özeti</p>
+          <h1 style="font-size:20px;margin:0 0 8px;color:#fafafa">Tek tık kaldı</h1>
+          <p style="margin:0 0 20px;font-size:15px;color:#d4d4d8">Hafta içi her sabah 08:30’da günün en yüksek skorlu 5 hissesini ve nedenini göndermemiz için aboneliğini onayla.</p>
+          <a href="${url}" style="display:inline-block;background:#10b981;color:#052e1c;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:8px">Aboneliği onayla</a>
+          <p style="margin:24px 0 0;font-size:11px;color:#71717a">Bu isteği sen yapmadıysan bu e-postayı yok say; onaylamadıkça sana e-posta göndermeyiz. Yatırım tavsiyesi değildir.</p>
+        </div>
+      `,
+      text: `Bullsye sabah özeti aboneliğini onaylamak için: ${input.confirmUrl}\n\nBu isteği sen yapmadıysan bu e-postayı yok say.`,
+    });
+    if (error) {
+      console.error('Resend confirm error:', error);
+      return { ok: false, error: error.message };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.error('Resend confirm exception:', e);
+    return { ok: false, error: e instanceof Error ? e.message : 'send failed' };
+  }
+}

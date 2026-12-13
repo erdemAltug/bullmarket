@@ -10,6 +10,7 @@ import { NavigationProgress } from '@/components/shared/NavigationProgress';
 import { TabTitleEngine } from '@/components/shared/TabTitleEngine';
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { AlertEngine } from '@/components/alerts/AlertEngine';
+import { StickyDigestBar } from '@/components/growth/StickyDigestBar';
 
 export default function DashboardLayout({
   children,
@@ -34,6 +35,7 @@ export default function DashboardLayout({
             <SiteFooter />
           </main>
         </div>
+        <StickyDigestBar />
         <MobileBottomNav />
       </div>
     </MobileNavProvider>

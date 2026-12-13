@@ -252,7 +252,7 @@ export function ArticleBody({
               title="Öğrendiğini canlı piyasada dene: ücretsiz izleme listesi ve alarm"
               bullets={[
                 'Takip ettiğin hisse istediğin fiyata gelince e-posta',
-                'Her iş günü 08:30’da izleme listen için kısa özet',
+                'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
                 '550+ BİST ve ABD hissesinde günlük analiz skoru',
               ]}
             />

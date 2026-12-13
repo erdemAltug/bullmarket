@@ -254,7 +254,7 @@ export default async function BistTargetPricePage({ params }: Props) {
           bullets={[
             `${symbol} istediğin fiyata gelince e-posta alarmı`,
             'Günlük % hareket ya da skor eşiği aşılınca bildirim',
-            'Her iş günü 08:30’da izleme listen için özet',
+            'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
           ]}
         />
 

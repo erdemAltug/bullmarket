@@ -6,6 +6,7 @@ import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { AuthGateProvider } from '@/components/auth/AuthGateProvider';
 import { ProRequestProvider } from '@/components/pro/ProRequest';
 import { AuthToast } from '@/components/layout/AuthToast';
+import { DigestOptInSync } from '@/components/growth/DigestOptInSync';
 import { PreferencesProvider } from '@/components/providers/PreferencesProvider';
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -33,6 +34,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <ProRequestProvider>
               {children}
               <AuthToast />
+              <DigestOptInSync />
             </ProRequestProvider>
           </AuthGateProvider>
         </PreferencesProvider>

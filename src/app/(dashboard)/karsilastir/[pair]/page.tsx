@@ -372,7 +372,7 @@ export default async function KarsilastirPairPage({ params }: Props) {
         bullets={[
           `${a} veya ${b} istediğin fiyata gelince e-posta`,
           'Günlük % hareket ya da skor eşiği aşılınca bildirim',
-          'Her iş günü 08:30’da izleme listen için özet',
+          'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
         ]}
       />
 
