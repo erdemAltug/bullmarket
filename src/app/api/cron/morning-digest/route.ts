@@ -30,10 +30,18 @@ export async function GET(req: Request) {
   }
 
   const db = getDb();
-  const subs = await db
+  const rows = await db
     .select({ email: digestSubscriptions.email, token: digestSubscriptions.token })
     .from(digestSubscriptions)
     .where(eq(digestSubscriptions.active, true));
+  // An address can be both an account row and an e-mail-only row: send once.
+  const seen = new Set<string>();
+  const subs = rows.filter((r) => {
+    const key = r.email.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 
   const result = await sendDigestEmails({
     dateLabel: formatDigestDate(digest.asOf),

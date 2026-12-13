@@ -2,7 +2,6 @@ import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { getDb, isDatabaseConfigured } from '@/db';
 import { digestSubscriptions } from '@/db/schema';
-import { SITE_URL } from '@/lib/seo/symbols';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,7 +20,7 @@ async function unsubscribe(token: string | null) {
 /** One-click link from the e-mail footer. */
 export async function GET(req: Request) {
   await unsubscribe(new URL(req.url).searchParams.get('token'));
-  return NextResponse.redirect(`${SITE_URL}/alerts?digest=off`, 303);
+  return NextResponse.redirect(new URL('/abonelik?durum=cikis', req.url), 303);
 }
 
 /** RFC 8058 List-Unsubscribe-Post from mail clients. */

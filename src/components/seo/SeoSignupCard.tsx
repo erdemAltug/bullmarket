@@ -22,7 +22,7 @@ type Props = {
 
 const DEFAULT_BULLETS = [
   'Fiyat ve skor alarmı e-postana gelsin',
-  'Her iş günü 08:30’da izleme listen için kısa e-posta özeti',
+  'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
   'Listen her cihazda, ücretsiz ve kartsız',
 ];
 

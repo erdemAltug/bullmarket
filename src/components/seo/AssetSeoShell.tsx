@@ -218,7 +218,7 @@ export function AssetSeoShell({
           bullets={[
             `${symbol} belirlediğin fiyata gelince ya da sert düşünce e-posta`,
             'Analiz skoru belirlediğin seviyeyi geçince bildirim',
-            'Her iş günü 08:30’da izleme listen için özet',
+            'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
           ]}
         />
       ) : null}

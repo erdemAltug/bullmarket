@@ -205,7 +205,7 @@ export default async function WeeklyReportPage() {
         title="Takip ettiğin hisselerin skoru değişince ilk sen bil"
         bullets={[
           'Skor belirlediğin seviyeyi geçince e-posta',
-          'Her iş günü 08:30’da izleme listen için özet',
+          'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
           'Fiyat ve günlük % hareket alarmları, ücretsiz',
         ]}
       />

@@ -281,7 +281,7 @@ export default async function BistTemettuPage({ params }: Props) {
           title={`${symbol} hareket edince ilk sen haberdar ol`}
           bullets={[
             `${symbol} istediğin fiyata gelince e-posta alarmı`,
-            'İzleme listen için her iş günü 08:30’da özet',
+            'Hafta içi 08:30’da günün en yüksek skorlu 5 hissesi e-postanda',
             'Temettü hisselerini tek listede takip et',
           ]}
         />
